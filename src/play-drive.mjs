@@ -1,0 +1,37 @@
+import {AdventureDrive} from './adventure.mjs?rev=public4-20261101';
+import {Route,ROADS} from './routes.mjs?rev=public4-20261101';
+import {LongDrive,SPEEDS} from './long-drive.mjs?rev=public4-20261101';
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+export function trafficChoice(car,id){if(car.kind==='bus'){if(id==='town')return 'straight';if(id==='roundabout')return 'right';if(id==='wash')return 'straight'}else{if(id==='town')return 'left';if(id==='mountain')return 'straight';if(id==='tunnel')return 'left'}const target=car.kind==='bus'?'town':'mountain';for(const c of ['straight','left','right'])if(ROADS[ROADS[id].links[c]].region===target)return c;return 'straight'}
+export function cloneRoute(route){return Object.assign(new Route(),JSON.parse(JSON.stringify(route)))}
+export class PlayDrive extends AdventureDrive {
+ reset(){super.reset();this.play=true;this.pendingCenter=null;this.choiceWindow=-1;this.choiceBaseline=0;this.intentSide=0;this.intentHold=0;this.gestureTravel=0;this.lastChoiceGesture=-1;this.crossingBell=0;this.lastBell=-1;this.junctionOverrideFor=-1;this.crossing={key:-1,clock:null,open:false,elapsed:0};this.playTime=0;this.slowReasons=[]}
+ ensureChoiceWindow(){if(this.route.choosing&&this.choiceWindow!==this.route.transitions){this.route.choice='straight';this.route.explicit=false;this.choiceWindow=this.route.transitions;this.intentSide=0;this.intentHold=0}}
+ selectRoute(angle){this.pendingCenter=null;this.ensureChoiceWindow();this.route.select(angle)}
+ begin(kind,...args){const okay=super.begin(kind,...args);if(okay&&kind==='wheel'){this.gestureTravel=0;this.choiceGestureTurned=false;this.gripAngle=this.angle;this.pendingCenter=null;this.ensureChoiceWindow()}return okay}
+ steer(id,delta){const owns=this.drag?.kind==='wheel'&&this.drag.id===id;LongDrive.prototype.steer.call(this,id,delta);if(!owns)return;this.gestureTravel=Math.min(2,this.gestureTravel+Math.abs(delta));this.ensureChoiceWindow();if(!this.route.choosing)return;this.lastChoiceGesture=this.route.transitions;this.pendingCenter=null;if(Math.abs(this.angle)>.14||Math.abs(this.gripAngle)>.1&&Math.abs(this.gripAngle)-Math.abs(this.angle)>.05)this.choiceGestureTurned=true;if(Math.abs(this.angle)<.10&&this.choiceGestureTurned){if(Math.abs(this.angle)<.025&&(this.gestureTravel>.12||Math.abs(this.gripAngle)-Math.abs(this.angle)>.05))this.selectRoute(0);else this.pendingCenter={id};this.intentSide=0;this.intentHold=0;this.gestureTravel=0;return}if(Math.abs(this.angle)>.22&&this.gestureTravel>.18)this.selectRoute(this.angle)}
+ end(id){if(this.pendingCenter?.id===id)this.pendingCenter=null;super.end(id)}
+ updateBranchIntent(dt){this.ensureChoiceWindow();if(this.pendingCenter&&dt>0){const held=this.drag?.kind==='wheel'&&this.drag.id===this.pendingCenter.id;if(held&&Math.abs(this.angle)<.1)this.selectRoute(0);this.pendingCenter=null}if(!this.route.choosing)return;const holding=this.drag?.kind==='wheel';if(!holding){this.intentHold=0;return}const sign=Math.sign(this.angle),aligned=this.lane*sign>.55,reversing=this.route.explicit&&this.route.choice!=='straight'&&this.route.choice!==(sign<0?'left':'right');const side=Math.abs(this.angle)>((aligned||reversing)?.14:.22)?sign:0;if(!side){this.intentHold=0;return}if(side!==this.intentSide){this.intentSide=side;this.intentHold=0}this.intentHold+=dt;const leaning=this.gestureTravel>.18||reversing;if(this.intentHold>=.12&&(aligned||leaning||this.intentHold>=.35))this.selectRoute(side)}
+ get washVisual(){const s=this.route.s;if(this.route.id!=='wash'||s<95||s>=155)return {foam:0,water:0,dry:0,brush:0};return {foam:s<110?clamp((s-95)/8,0,1):s<125?1:s<140?1-(s-125)/15:0,brush:s>=110&&s<125?1:0,water:s>=125&&s<140?1:0,dry:s>=140?(s-140)/15:0}}
+ get crossingClosed(){return this.route.id==='crossing'&&this.crossing.clock!==null&&!this.crossing.open}
+ get trafficStopAt(){return this.crossingClosed?this.distance-this.route.s+158:Infinity}
+ trafficStopFor(car){const stop=this.trafficStopAt;return car.z<=stop+.001?stop:Infinity}
+ get cruiseSpeed(){let target=this.brakeStage==='stop'?0:SPEEDS[this.speedLevel];const reasons=[];if(!this.route)return target;
+ if(this.route.remaining<105&&this.junctionOverrideFor!==this.route.transitions){target=Math.min(target,Math.sqrt(5.5**2+3*Math.max(0,this.route.remaining-22)));reasons.push('junction')}
+ if(this.route.id==='wash'&&this.route.s<165){target=Math.min(target,Math.sqrt(3**2+4.4*Math.max(0,95-this.route.s)));reasons.push('wash')}
+ if(this.crossingClosed){target=Math.min(target,Math.sqrt(Math.max(0,4.8*(156-this.route.s))));reasons.push('crossing')}
+ for(const car of this.traffic||[]){const gap=car.z-this.distance;if(car.onRoute!==false&&gap>0&&Math.abs(car.lane-this.lane)<1.85){const v=Math.sqrt(Math.max(0,car.speed**2+3.2*(gap-8)));if(v<target){target=v;reasons.push('traffic')}}}
+ this.slowReasons=reasons;return target;
+ }
+ accelerate(){if(this.crossingClosed&&this.route.s>=155.95){this.guide='crossing';return false}const okay=super.accelerate();if(okay&&this.route.remaining<105)this.junctionOverrideFor=this.route.transitions;return okay}
+ brake(){super.brake();this.junctionOverrideFor=-1}
+ recycleTraffic(car){super.recycleTraffic(car);car.path=null;car.pathZ=null;car.onRoute=true}
+ syncTraffic(){for(const car of this.traffic){if(!car.path){car.path=cloneRoute(this.route);car.path.choice=trafficChoice(car,car.path.id);car.path.advance(Math.max(0,car.z-this.distance));car.pathZ=car.z}else {car.path.choice=trafficChoice(car,car.path.id);car.path.advance(Math.max(0,car.z-car.pathZ));car.pathZ=car.z}car.path.choice=trafficChoice(car,car.path.id);car.intent=car.path.choice;car.world=car.path.at();const expected=this.route.at(Math.max(0,car.z-this.distance));car.onRoute=Math.hypot(expected.x-car.world.x,expected.z-car.world.z)<3.5}}
+ tick(dt){dt=clamp(dt,0,.05);if(this.blocked||this.outside){super.tick(dt);return}if(this.crossing.key!==this.route.transitions){const passed=this.route.id==='crossing'&&this.route.s>=170;this.crossing={key:this.route.transitions,clock:passed?7.2:null,open:passed,elapsed:0};this.lastBell=-1}
+ if(this.engineOn){this.playTime+=dt;if(this.route.id==='crossing'){const gap=156-this.route.s;if(this.crossing.clock===null&&this.moving&&gap<=Math.max(32,this.speed**2/4.8+18))this.crossing.clock=0;if(this.crossing.clock!==null&&!this.crossing.open){this.crossing.elapsed+=dt;const base=this.distance-this.route.s,clearing=this.traffic.some(c=>c.onRoute!==false&&c.z>base+158.001&&c.z<base+178);if((this.crossing.clock>0||!clearing)&&(this.crossing.clock<.7||this.route.s>=136||this.crossing.elapsed>=4))this.crossing.clock+=dt;if(this.crossing.clock>=7.2)this.crossing.open=true;const bell=Math.floor(this.crossing.elapsed/.8);if(!this.crossing.open&&bell!==this.lastBell){this.lastBell=bell;this.crossingBell++}}else if(this.crossing.open)this.crossing.clock=Math.min(14,this.crossing.clock+dt)}}
+ this.updateBranchIntent(dt);this.syncTraffic();const before=this.distance;super.tick(dt);
+ if(this.crossingClosed&&this.route.s>=155.95){const excess=Math.max(0,this.route.s-156);this.route.s-=excess;this.route.travel-=excess;this.distance=Math.max(before,this.distance-excess);this.speed=0;this.moving=false;this.clearBrake();this.guide='crossing'}
+ if(this.route.id==='crossing'&&this.crossing.open&&!this.moving&&this.gear==='D'&&this.engineOn)this.guide='go';
+ this.updateBranchIntent(0);this.junctionAssist=this.route.remaining<105&&this.junctionOverrideFor!==this.route.transitions;this.syncTraffic();
+ }
+}

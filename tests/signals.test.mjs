@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {Signals,isHornTap} from '../src/signals.mjs';
+test('left/right switching and repeat cancel',()=>{const s=new Signals();s.select(-1);assert.equal(s.side,-1);s.select(1);assert.equal(s.side,1);s.select(1);assert.equal(s.side,0)});
+test('cancel only after moving steering toward selected side then centering',()=>{const s=new Signals();s.select(-1);s.tick(.05,-.8,false);s.tick(.05,0,false);assert.equal(s.side,-1);s.tick(.05,.8,true);s.tick(.05,0,true);assert.equal(s.side,-1);s.tick(.05,-.8,true);s.tick(.05,-.2,true);assert.equal(s.side,-1);s.tick(.05,0,true);assert.equal(s.side,0)});
+test('pause clears blink and resume cannot reactivate',()=>{const s=new Signals();s.select(1);assert.equal(s.lit,true);s.pause();s.select(-1);assert.equal(s.lit,false);s.resume();assert.equal(s.side,0)});
+test('horn rejects drag but accepts a stationary long hold on release',()=>{const p={x:10,y:10,time:0,moved:false};assert.equal(isHornTap(p,12,12,200),true);assert.equal(isHornTap(p,30,10,200),false);assert.equal(isHornTap(p,10,10,900),true);assert.equal(isHornTap({...p,moved:true},10,10,200),false)});

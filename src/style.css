@@ -1,0 +1,195 @@
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#151a18;font-family:'Hiragino Maru Gothic ProN','Hiragino Sans',sans-serif}button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}#game{position:fixed;width:calc(var(--game-vw, 1vw) * 100);height:calc(var(--game-vw, 1vw) * 75);margin:0;left:0;top:0;transform:none;overflow:hidden;isolation:isolate;touch-action:none;user-select:none;-webkit-user-select:none}#world,#cockpit{position:absolute;inset:0;width:100%;height:100%}#cockpit{pointer-events:none}#wheel{position:absolute;left:29%;top:37%;width:48%;aspect-ratio:1;cursor:grab;touch-action:none;outline:none;border-radius:50%;z-index:3;filter:drop-shadow(0 9px 8px #0006)}#wheel:active{cursor:grabbing}#wheel:focus-visible{outline:4px solid #ffe06a}#wheel img{width:100%;height:100%;display:block;pointer-events:none}.pedal{position:absolute;z-index:4;background:none;border:0;padding:0;touch-action:none;overflow:visible;transform:perspective(400px) rotateX(8deg)}#brake{left:71.5%;top:87%;width:11%;height:10.5%}#gas{left:82%;top:84%;width:6.5%;height:14.5%}.pedal.pressed{transform:perspective(400px) rotateX(20deg) translateY(5px);filter:brightness(1.15)}#guide{position:absolute;z-index:8;right:4.5%;top:22%;min-width:24%;padding:1.5% 2%;border:5px solid #ffe073;border-radius:48% 43% 45% 22%;background:#fffcf0;box-shadow:0 0 15px #ffe36366;display:flex;align-items:center;gap:12px;color:#192b2d;font-size:clamp(18px,calc(var(--game-vw, 1vw) * 3.5),43px);font-weight:900;line-height:1.18;pointer-events:none}#say{border:0;background:none;color:#02aeb5;width:clamp(30px,calc(var(--game-vw, 1vw) * 4),55px);padding:0;pointer-events:auto}#say svg{display:block;width:100%}#hand{position:absolute;width:8%;z-index:7;pointer-events:none;filter:drop-shadow(0 0 5px #ffda30)}#arrow{position:absolute;left:35%;top:38%;width:29%;z-index:6;pointer-events:none}#game[data-guide=wheel] #wheel{filter:drop-shadow(0 0 4px #ffdc3c) drop-shadow(0 0 3px #ffdc3c)}#game[data-guide=wheel] #hand{left:66%;top:44%;animation:turnHand 3.6s ease-in-out infinite}#game[data-guide=go] #hand{left:82%;top:78%;animation:tapHand 2s infinite}#game[data-guide=stop] #hand{left:72%;top:83%;animation:tapHand 2s infinite}#game[data-guide=front] #hand{left:49%;top:28%;animation:tapHand 2s infinite}#game[data-guide=go] #game[data-guide=stop] #brake{filter:drop-shadow(0 0 5px #ffe06a) drop-shadow(0 0 3px #ffe06a)}#game:not([data-guide=wheel]) #arrow{display:none}#game[data-guide=''] #hand,#game[data-guide=''] #guide{display:none}#game[data-guide=front] #guide{display:none}#tools{position:absolute;left:1.4%;top:9%;z-index:10;display:flex;gap:8px}#tools button{width:44px;height:44px;border-radius:50%;border:1px solid #c7d4c055;color:#fffcef;background:#1c3035c9;font-size:25px;box-shadow:0 2px 5px #0003}#tools button[aria-pressed=true]{color:#142c30;background:#ffe287}#front{position:absolute;z-index:6;left:39%;top:16%;padding:8px 24px 12px;border:4px solid #ffe277;border-radius:30px;background:#fffbed;color:#233638;font-size:clamp(18px,calc(var(--game-vw, 1vw) * 2.5),30px);font-weight:800}#front svg{display:block;width:100px;height:80px;margin:auto}#pauseScreen,#loading{position:absolute;inset:0;z-index:20;background:#132328e6;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff9e5;font-size:40px}#pauseScreen button{display:flex;align-items:center;background:#fff4cb;color:#24403c;border:4px solid #ffe27a;border-radius:50px;padding:12px 35px;font-size:30px;font-weight:800}#pauseScreen svg{width:50px}#pauseScreen[hidden],#front[hidden],#loading[hidden]{display:none}#portrait{display:none}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@keyframes turnHand{0%,20%,100%{transform:translate(0,0) rotate(0)}60%{transform:translate(-170%,-35%) rotate(-35deg)}}@keyframes tapHand{0%,65%,100%{transform:translateY(0)}35%{transform:translateY(9px) scale(.95)}}@media(prefers-reduced-motion:reduce){#hand{animation:none!important}}#portrait:not([hidden]){position:fixed;inset:0;display:flex;align-items:center;justify-content:center;gap:20px;background:#203239;color:#fff3d3;font-size:26px;z-index:30}#portrait span{font-size:60px}@media(max-width:800px){#tools{gap:4px}#tools button{width:36px;height:36px;font-size:21px}#guide{border-width:3px;gap:5px}#front svg{width:65px;height:50px}}
+
+#horn{position:absolute;left:46%;top:61%;width:14%;height:16%;border:0;background:transparent;border-radius:45%;z-index:5;touch-action:none}#horn.pressed{background:#fff5;box-shadow:inset 0 3px 9px #0008;transform:scale(.96)}#horn:focus-visible{outline:4px solid #ffe073}#signalChoices{position:absolute;z-index:9;left:65%;top:39%;display:flex;gap:15px;padding:12px;border-radius:30px;background:#fff9de;border:4px solid #ffe073}#signalChoices[hidden]{display:none}#signalChoices button{width:65px;height:65px;border:0;border-radius:20px;background:#14bcb6;color:#fff;font-size:42px}#signalChoices button[aria-pressed=true]{background:#316d37;outline:4px solid #ffe073}#meterSignals{position:absolute;left:46%;top:48%;width:15%;display:flex;justify-content:space-between;z-index:2;color:#143e29;font-size:25px;pointer-events:none}#meterSignals .lit{color:#70ff90;text-shadow:0 0 10px #50ff55}#extraHand{position:absolute;z-index:8;font-size:45px;pointer-events:none;animation:tapHand 2s infinite}#game[data-extra-guide=horn] #extraHand{left:52%;top:64%}#game[data-extra-guide=signal] #extraHand{left:80%;top:55%}#game[data-extra-guide=''] #extraHand{display:none}
+
+#game[data-extra-guide=horn] #guide,#game[data-extra-guide=horn] #hand,#game[data-extra-guide=horn] #arrow,#game[data-extra-guide=signal] #guide,#game[data-extra-guide=signal] #hand,#game[data-extra-guide=signal] #arrow{display:none}#game:has(#signalChoices:not([hidden])) #guide,#game:has(#signalChoices:not([hidden])) #hand,#game:has(#signalChoices:not([hidden])) #arrow{display:none}
+
+#game[data-extra-guide=horn] #wheel,#game[data-extra-guide=signal] #wheel{filter:drop-shadow(0 9px 8px #0006)}
+
+/* Review: indicators are always available, with no lever/opening step. */
+#signalChoices{inset:47% 2% auto 2%;padding:0;border:0;background:none;justify-content:space-between;pointer-events:none;border-radius:0}
+#signalChoices button{pointer-events:auto;width:70px;height:70px;border:4px solid #fff4ce;box-shadow:0 3px 7px #0005;font-size:43px}
+#game:has(#signalChoices:not([hidden])) #guide{display:flex}#game:has(#signalChoices:not([hidden])) #hand,#game:has(#signalChoices:not([hidden])) #arrow{display:block}
+#game:not([data-guide=wheel]) #arrow,#game[data-guide=''] #hand,#game[data-guide=''] #guide,#game[data-guide=front] #guide{display:none!important}
+#game[data-extra-guide=horn] #guide,#game[data-extra-guide=horn] #hand,#game[data-extra-guide=horn] #arrow,#game[data-extra-guide=signal] #guide,#game[data-extra-guide=signal] #hand,#game[data-extra-guide=signal] #arrow{display:none!important}
+#game[data-extra-guide=signal] #signalChoices button{box-shadow:0 0 12px 5px #ffe073}#game[data-extra-guide=signal] #extraHand{left:4%;top:54%}
+@media(max-width:800px){#signalChoices button{width:56px;height:56px;font-size:32px}}
+/* Review: keep both directions close to the instrument arrows. */
+#signalChoices{left:43%;right:auto;top:39%;width:24%;min-width:140px;max-width:260px;gap:16px}
+#signalChoices button{width:64px;height:64px;flex:0 0 64px;font-size:38px}
+#game[data-extra-guide=signal] #extraHand{left:45%;top:48%}
+@media(max-width:800px){#signalChoices button{width:56px;height:56px;flex-basis:56px;font-size:32px}}
+#gearGate{position:absolute;left:25%;top:68%;width:7.4%;height:27%;display:flex;flex-direction:column;gap:3px;padding:4px;border-radius:13px;background:linear-gradient(100deg,#101719,#495151,#101719);border:2px solid #989b90;z-index:5}#gearGate button{flex:1;min-height:0;background:#192325e6;border:0;border-radius:8px;color:#fffce8;font-size:clamp(18px,calc(var(--game-vw, 1vw) * 2.2),30px);font-weight:800;touch-action:none}#gearGate button[aria-pressed=true]{background:#d9e5c5;color:#1a3231;box-shadow:inset 0 0 0 3px #fcdd76}
+#exitHandle{position:absolute;left:88%;top:72%;width:11%;height:11%;background:transparent;border:0;border-radius:40%;z-index:5}
+#rearView{position:absolute;left:3%;top:36%;width:26%;height:19%;z-index:4;border:5px solid #141a1b;border-radius:7px;overflow:hidden;box-shadow:0 2px 5px #0008}#rearCamera{width:100%;height:100%;display:block}#rearView span{position:absolute;top:4px;left:8px;background:#182e29b8;color:white;border-radius:8px;padding:2px 6px;font-size:14px}
+#tripMark{position:absolute;left:35%;top:9%;font-size:28px;pointer-events:none}#parkCelebrate{position:absolute;left:40%;top:18%;padding:12px 24px;background:#fffcdf;border:4px solid #f4d96b;border-radius:30px;color:#25483c;font-size:clamp(20px,calc(var(--game-vw, 1vw) * 3),36px);z-index:5;pointer-events:none}
+#outsideScene{position:absolute;inset:0;z-index:12;background:#28372b}#outsideScene>img{width:100%;height:100%;object-fit:cover;pointer-events:none}#outsideHandle{position:absolute;left:61%;top:43%;width:14%;height:12%;border:0;border-radius:45%;background:transparent;box-shadow:0 0 14px 5px #ffe181;touch-action:none}#outsideHand{position:absolute;left:67%;top:51%;font-size:clamp(35px,calc(var(--game-vw, 1vw) * 5),65px);animation:tapHand 2s infinite;pointer-events:none}#outsideGuide{position:absolute;top:13%;right:5%;border:4px solid #ffe37d;background:#fffcdf;color:#1d3330;border-radius:35px;padding:12px 20px;display:flex;gap:15px;align-items:center;font-size:clamp(20px,calc(var(--game-vw, 1vw) * 3),36px);font-weight:800}#outsideSay{border:0;background:transparent;color:#079caa;font-size:35px}#tools{z-index:16}
+#outsideScene[hidden],#rearView[hidden],#parkCelebrate[hidden],#tripMark[hidden]{display:none}
+#game[data-outside=true] #guide,#game[data-outside=true] #hand,#game[data-outside=true] #arrow,#game[data-outside=true] #extraHand{display:none!important}
+#game[data-guide=driveGear] #gearD,#game[data-guide=reverseGear] #gearR,#game[data-guide=parkGear] #gearP,#game[data-guide=exit] #exitHandle{box-shadow:0 0 12px 5px #ffe073}
+#game[data-guide=driveGear] #hand{left:27%;top:84%;animation:tapHand 2s infinite}#game[data-guide=reverseGear] #hand{left:27%;top:77%;animation:tapHand 2s infinite}#game[data-guide=parkGear] #hand{left:27%;top:68%;animation:tapHand 2s infinite}#game[data-guide=exit] #hand{left:88%;top:77%;animation:tapHand 2s infinite}
+#game[data-guide=red] #hand,#game[data-guide=reverseDrive] #hand,#game[data-guide=stopFirst] #hand,#game[data-guide=stayInside] #hand,#game[data-guide=laterReverse] #hand{display:none!important}
+#game[data-guide=reverseWheel] #hand{left:66%;top:44%;animation:turnHand 3.6s ease-in-out infinite}#game[data-guide=reverseWheel] #wheel{filter:drop-shadow(0 0 5px #ffe073)}
+@media(max-width:800px){#gearGate{left:24%;width:9%;height:31%;top:66%}}
+
+#tripMark{display:none}#game[data-outside=true] #wheel,#game[data-outside=true] #horn,#game[data-outside=true] #signalChoices,#game[data-outside=true] #gearGate,#game[data-outside=true] #exitHandle,#game[data-outside=true] #gas,#game[data-outside=true] #brake{visibility:hidden}
+/* Preschool gear choices: shape, colour, word, voice and selection marker. */
+#gearGate{left:12%;top:62%;width:18%;height:34%;padding:5px;gap:7px;border-radius:20px;background:#172b2ab8;border:2px solid #ffffff80}
+#gearGate button{position:relative;display:flex;align-items:center;gap:8px;padding:5px 10px;border:3px solid transparent;border-radius:13px;color:#fffdf1;text-shadow:0 1px 1px #0003;font-size:clamp(17px,calc(var(--game-vw, 1vw) * 2.4),28px);font-weight:900;box-shadow:0 3px 3px #0004;transform:scale(.96);transition:transform .12s}
+#gearP{background:#bd4b41!important}#gearR{background:#7052a7!important}#gearD{background:#168778!important}
+#gearGate .gearIcon{font-size:clamp(25px,calc(var(--game-vw, 1vw) * 3),38px);line-height:1;min-width:32px;text-align:center}#gearGate .gearWord{white-space:nowrap}#gearGate small{font-size:12px;position:absolute;right:7px;bottom:3px;opacity:.85}
+#gearGate button[aria-pressed=true]{color:#fff!important;transform:scale(1);border-color:#fffce0;box-shadow:0 0 0 2px #173c36,inset 0 0 0 1px #fff8}
+#gearGate button[aria-pressed=true]:after{content:'✓';position:absolute;right:3px;top:-5px;background:#fffce0;color:#264638;border-radius:50%;width:20px;height:20px;line-height:20px;font-size:15px;text-shadow:none}
+#game[data-guide=driveGear] #gearD,#game[data-guide=reverseGear] #gearR,#game[data-guide=parkGear] #gearP{box-shadow:0 0 12px 5px #ffe073}
+#game[data-guide=driveGear] #hand{left:24%;top:85%}#game[data-guide=reverseGear] #hand{left:24%;top:74%}#game[data-guide=parkGear] #hand{left:24%;top:64%}
+@media(max-width:800px){#gearGate{left:8%;width:24%;top:59%;height:39%;gap:4px;padding:4px}#gearGate button{gap:4px;padding:3px 5px;font-size:16px}#gearGate .gearIcon{min-width:23px;font-size:25px}#gearGate small{font-size:10px}#game[data-guide=driveGear] #hand{left:26%;top:87%}#game[data-guide=reverseGear] #hand{left:26%;top:74%}#game[data-guide=parkGear] #hand{left:26%;top:61%}}
+@media(max-width:800px){#gearGate{top:54%;height:44%;min-height:168px}#game[data-guide=driveGear] #hand{top:86%}#game[data-guide=reverseGear] #hand{top:71%}#game[data-guide=parkGear] #hand{top:56%}}
+
+/* Review 7: primary transmission controls and readable reversing view. */
+#gearGate{left:7%;top:59%;width:23%;height:39%;gap:8px;background:#18352ee8;border:3px solid #fff9d1}
+#gearGate button{display:grid;grid-template-columns:42px 1fr;grid-template-rows:1fr 1fr;gap:0 7px;padding:5px 9px;font-size:clamp(18px,calc(var(--game-vw, 1vw) * 2.4),29px)}
+#gearGate .gearIcon{grid-column:1;grid-row:1/3;font-size:40px}
+#gearGate small{position:static;grid-column:2;grid-row:1;font-size:27px;line-height:1;opacity:1;text-align:left}
+#gearGate .gearWord{grid-column:2;grid-row:2;text-align:left;line-height:1.05}
+#rearView{left:3%;top:8%;width:43%;height:29%;z-index:7;border:4px solid #fff5c2;border-radius:14px;box-shadow:0 4px 18px #0008;pointer-events:none}
+#rearView canvas{width:100%;height:100%;object-fit:fill}#rearView span{font-size:18px;background:#253d32c9;border-radius:8px;padding:3px 10px}
+#outsideHandle{left:43%;top:45%;width:20%;height:27%;border-radius:35%;box-shadow:0 0 15px 5px #ffe07380}
+#outsideHand{left:50%;top:61%}
+@media(max-width:800px){#gearGate{left:4%;width:26%;top:54%;height:44%;min-height:0;gap:4px;padding:3px}#gearGate button{grid-template-columns:27px 1fr;padding:3px 5px;gap:0 4px;font-size:17px}#gearGate small{font-size:20px}#gearGate .gearIcon{font-size:28px;min-width:24px}#rearView span{font-size:13px}}
+
+#game[data-guide=avoidRight] #hand,#game[data-guide=avoidLeft] #hand{display:block;left:66%;top:44%;animation:turnHand 3.6s ease-in-out infinite}#game[data-guide=avoidRight] #wheel,#game[data-guide=avoidLeft] #wheel{filter:drop-shadow(0 0 6px #ffe073)}
+#rearView{top:14%;height:23%}#parkCelebrate{left:49%;top:9%;font-size:clamp(22px,calc(var(--game-vw, 1vw) * 3),36px)}
+
+@media(max-width:800px){#gas{min-width:44px}#brake{min-height:44px}}
+
+/* Integrated review: one instruction, distinct selected/next states, separated pedals. */
+#brake{left:69%;width:11%}#gas{left:83%;width:8%;min-width:44px}
+#game[data-guide=stop] #hand{left:66%;top:78%}#game[data-guide=go] #hand{left:90%;top:79%}
+#gearGate button[aria-pressed=true]{border-color:#cbded4;box-shadow:inset 0 0 0 1px #244c42;transform:scale(.98)}
+#gearGate button[aria-pressed=true]:after{background:#d4e5dc;width:17px;height:17px;line-height:17px;font-size:13px}
+#game[data-guide=driveGear] #gearD,#game[data-guide=reverseGear] #gearR,#game[data-guide=parkGear] #gearP{border-color:#ffe073;box-shadow:0 0 12px 5px #ffe073}
+#game[data-moving=true] #gearGate{border-color:#889b8c;background:#18352e99}
+#game[data-guide=avoidRight] #hand{left:70%;top:56%;animation:turnRight 3s ease-in-out infinite}
+#game[data-guide=avoidLeft] #hand,#game[data-guide=reverseWheel] #hand{left:27%;top:56%;animation:turnLeft 3s ease-in-out infinite}
+@keyframes turnRight{0%,20%,100%{transform:translate(0,0) rotate(0)}65%{transform:translate(-25%,95%) rotate(35deg)}}
+@keyframes turnLeft{0%,20%,100%{transform:translate(0,0) rotate(0)}65%{transform:translate(25%,95%) rotate(-35deg)}}
+#game[data-guide=done] #hand{display:none}#game[data-guide=done] #guide{top:16%;right:29%;min-width:0}
+#game[data-gear=R] #guide{top:35%;right:3%;font-size:clamp(18px,calc(var(--game-vw, 1vw) * 2.6),31px);min-width:19%;padding:1% 1.4%}
+#game[data-gear=R][data-guide=done] #guide{top:34%;right:37%}
+#rearView{top:14%;width:46%;height:22%;border-color:#9ce4c8}
+#meterGear{position:absolute;left:51%;top:56%;width:3.5%;height:4%;z-index:2;background:#15191b;color:#eef6f0;text-align:center;font:600 clamp(13px,calc(var(--game-vw, 1vw) * 1.5),20px) sans-serif;border-radius:4px;padding-top:2px}
+#game[data-outside=true] #meterGear{display:none}
+
+#game[data-guide=avoidLeft] #hand,#game[data-guide=reverseWheel] #hand{left:30%;top:57%}
+
+#game[data-long-drive=true] #gearR{display:none}#game[data-long-drive=true] #gearGate{top:70%;height:28%}#game[data-long-drive=true][data-guide=driveGear] #hand{left:25%;top:85%}#game[data-long-drive=true][data-guide=parkGear] #hand{left:25%;top:71%}@media(max-width:800px){#game[data-long-drive=true] #gearGate{top:66%;height:32%}}
+
+/* CC round 1: fingertip lands inside the pedal, away from the door handle. */
+#game[data-guide=go] #hand{left:83%;top:87%;width:8%}
+#game[data-guide=go] #gas{filter:brightness(1.25) drop-shadow(0 0 6px #ffe06a)}
+
+/* CC round 2: keep the pedal visible above the smaller pointing hand. */
+#game[data-guide=go] #hand{left:84%;top:89%;width:5.5%}
+
+/* Covers the photograph's fixed dial, below the windshield and behind the wheel. */
+#speedMeter{position:absolute;left:44.5%;top:46%;width:17%;height:14%;z-index:2;background:#101d22;border:2px solid #78918b;border-radius:48% 48% 15% 15%;pointer-events:none;box-shadow:inset 0 0 12px #000}
+#speedMeter svg{width:100%;height:100%;display:block}#speedNeedle{transform-origin:100px 94px}#game[data-outside=true] #speedMeter{display:none}
+
+#meterGear{left:51.4%;top:57.2%;width:3%;height:2.5%;font-size:clamp(10px,calc(var(--game-vw, 1vw) * 1.3),18px);padding:0;background:transparent}#meterSignals{top:49%;font-size:clamp(10px,calc(var(--game-vw, 1vw) * 1.4),20px)}
+
+#game[data-long-drive=true] #meterGear{display:none}
+/* On short landscape screens keep both 56px targets beside, not over, the dial. */
+@media(max-height:550px){#signalChoices{left:32%;width:42%;min-width:0;max-width:none;gap:0}}
+
+/* Departure play: one next control at a time, no instruction screen. */
+#engineStart{position:absolute;left:78%;top:65%;width:8%;aspect-ratio:1;min-width:44px;z-index:6;border-radius:50%;border:3px solid #b8c4be;background:radial-gradient(circle,#34413e,#14211f);color:#d7dfd8;box-shadow:0 3px 6px #0008,inset 0 0 0 3px #121d1b;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;font-size:clamp(9px,calc(var(--game-vw, 1vw) * 1.2),15px)}#engineStart b{font:500 clamp(21px,calc(var(--game-vw, 1vw) * 3),37px) sans-serif;line-height:1.1}#engineStart[aria-pressed=true]{color:#a5f1c2;border-color:#9cc6aa}#engineStart.starting{animation:engineWake .6s ease-out}#engineStart:focus-visible{outline:3px solid #ffe073}
+#game[data-outside=true] #engineStart{display:none}#game[data-engine-on=false] #speedMeter{filter:brightness(.23)}#speedMeter{transition:filter .4s,box-shadow .4s}#game[data-engine-on=true] #speedMeter{box-shadow:inset 0 0 12px #000,0 0 7px #69c8ae33}
+#game[data-guide=engine] #engineStart{border-color:#ffe073;box-shadow:0 0 12px #ffe073aa}#game[data-guide=engine] #hand{left:80%;top:69%;width:5.5%;animation:tapHand 2s infinite}#game[data-guide=engine] #guide{top:43%;right:3%;min-width:0}
+#game[data-guide=driveGear] #guide{left:4%;right:auto;top:48%;min-width:0}#game[data-guide=driveGear] #gearD{border-color:#ffe073;box-shadow:0 0 12px #ffe07399}#game[data-guide=driveGear] #hand{width:5.5%}
+#gearGate button.engaged{animation:gearEngage .35s ease-out}@keyframes engineWake{50%{box-shadow:0 0 15px #a5f1c299;transform:scale(.96)}}@keyframes gearEngage{50%{filter:brightness(1.5)}}
+@media(prefers-reduced-motion:reduce){#engineStart.starting,#gearGate button.engaged{animation:none}}
+
+#game[data-guide=engine] #say{display:none}
+
+/* Power follows engine state; scenery and upholstery keep their daylight. */
+#electricPlate{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+#game[data-engine-on=true] .powerOffCover{opacity:0}.powerOffCover{transition:opacity .25s}
+#game[data-engine-on=false] #speedMeter{filter:none;background:#101618;border-color:#242d2e;box-shadow:none}
+#game[data-engine-on=false] #speedMeter svg,#game[data-engine-on=false] #meterSignals,#game[data-engine-on=false] #meterGear{visibility:hidden}
+#game[data-engine-on=false] #signalChoices{visibility:hidden}
+#outsideHand,#extraHand{width:6%;height:auto;filter:drop-shadow(0 0 4px #ffda30)}
+#outsideHand{left:65%;top:48%}#extraHand{font-size:initial}
+#game[data-extra-guide=horn] #extraHand{left:49%;top:64%}
+#game[data-extra-guide=signal] #extraHand{left:70%;top:49%}
+#game[data-guide=stop] #hand{left:71%;top:89%;width:5.5%}
+#game[data-guide=wheel] #hand{left:33%;top:54%;animation:turnLeft 3s ease-in-out infinite}
+#game[data-guide=avoidRight] #hand{left:66%;top:54%}
+#game[data-guide=avoidLeft] #hand,#game[data-guide=reverseWheel] #hand{left:33%;top:54%}
+@media(prefers-reduced-motion:reduce){#outsideHand,#extraHand{animation:none!important}.powerOffCover{transition:none}}
+
+/* A short visible crank, with the electrics still off until the engine catches. */
+#game[data-engine-starting=true] #engineStart{border-color:#ffe073;animation:crankPulse .22s ease-in-out infinite alternate}
+#game[data-engine-starting=true] #engineStart:after{content:'';position:absolute;inset:-7px;border:3px solid #ffe073;border-left-color:transparent;border-bottom-color:transparent;border-radius:50%;animation:crankRing 1.3s linear}
+#game[data-guide=engineStarting] #guide{top:43%;right:3%;min-width:0}
+#game[data-guide=engineStarting] #hand,#game[data-guide=engineStarting] #say{display:none!important}
+#engineStart:disabled{cursor:default;opacity:1}
+@keyframes crankPulse{to{box-shadow:0 0 14px #ffe07399;transform:translateY(1px)}}
+@keyframes crankRing{from{transform:rotate(-90deg)}to{transform:rotate(270deg)}}
+@media(prefers-reduced-motion:reduce){#game[data-engine-starting=true] #engineStart,#game[data-engine-starting=true] #engineStart:after{animation:none}}
+
+/* Keep waiting instructions away from the windshield. */
+#game[data-guide=red] #guide,#game[data-guide=crossing] #guide,#game[data-guide=go] #guide{top:40%;right:3%;max-width:23%;font-size:clamp(16px,calc(var(--game-vw, 1vw) * 2.5),29px);padding:10px 16px}#game[data-guide=crossing] #hand{display:none!important}
+
+#weatherControls{position:absolute;z-index:7;left:3%;top:57%;display:flex;gap:12px}#weatherControls button{width:clamp(56px,calc(var(--game-vw, 1vw) * 6.5),88px);height:clamp(58px,calc(var(--game-vw, 1vw) * 6.5),88px);border:3px solid #a6b9ad;border-radius:16px;background:#263d43;color:#e8e7d4;display:flex;flex-direction:column;align-items:center;justify-content:center;touch-action:manipulation;font-size:clamp(11px,calc(var(--game-vw, 1vw) * 1.2),16px)}#weatherControls svg{width:44px;height:32px}#weatherControls button[aria-pressed=true]{color:#adf0c8;border-color:#b3f3c8;background:#365c53}#weatherControls button:disabled{opacity:.45}#game[data-outside=true] #weatherControls{display:none}#game[data-weather-hint=lights] #lightsButton,#game[data-weather-hint=wipers] #wipersButton{box-shadow:0 0 0 4px #ffe295,0 0 18px #ffe29588}
+
+#weatherHand{display:none;position:absolute;z-index:8;width:65px;height:70px;pointer-events:none;top:61%;animation:tapHand 2s infinite}#game[data-weather-hint=lights] #weatherHand{display:block;left:6%}#game[data-weather-hint=wipers] #weatherHand{display:block;left:14%}#game[data-outside=true] #weatherHand,#game[data-engine-on=false] #weatherHand{display:none!important}
+
+#exteriorDetails{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#rearSlideButton{position:absolute;left:30%;top:46%;width:12%;height:14%;min-width:70px;min-height:65px;border:3px solid #ffe5a4aa;border-radius:22px;background:#223d3b22;color:#fff9de;display:flex;align-items:flex-end;justify-content:center;flex-wrap:wrap;touch-action:manipulation;text-shadow:0 1px 3px #132622;font-weight:bold;font-size:clamp(12px,calc(var(--game-vw, 1vw) * 1.5),20px);padding:8px}#rearSlideButton b{font-size:24px}#rearSlideHand{position:absolute;top:49%;left:34%;width:5%;height:auto;pointer-events:none;filter:drop-shadow(0 0 4px #ffda30);animation:tapHand 2s infinite}#outsideHand{left:52%;top:54%}#outsideHandle{left:43%;top:45%;width:20%;height:27%}
+
+@media(max-width:800px){#weatherControls{top:34%;gap:8px}#weatherHand{top:39%}}
+
+#rearSlideHand{display:none!important}#reset[data-holding="true"]{animation:resetHold .9s linear forwards}@keyframes resetHold{from{box-shadow:inset 0 0 0 0 #e8b966}to{box-shadow:inset 0 0 0 8px #e8b966}}#sound[data-muted="true"]{background:#52616a;color:#fff;opacity:1}
+
+#storyOffer{position:absolute;left:2%;top:30%;width:18%;display:flex;gap:8px;z-index:14;background:#f8efdacc;padding:8px;border-radius:20px}#storyOffer button{width:50%;padding:3px;border:3px solid #8cb8a8;border-radius:18px;background:#fff6df}#storyOffer svg,#openStickerBook svg,#closeStickerBook svg,#storySticker svg,#storyCargo svg{display:block;width:100%}#game[data-outside="false"] #storyOffer{top:35%;left:2%;width:22%}#openStickerBook{position:absolute;left:2%;bottom:3%;width:8%;min-width:52px;padding:3px;background:#fff1cf;border:3px solid #9db797;border-radius:15px;z-index:14}#stickerBook{position:absolute;inset:4%;background:#f9efd6;border:7px solid #99b7a3;border-radius:24px;z-index:19;padding:6% 4% 3%;overflow:auto}#closeStickerBook{position:absolute;right:1%;top:1%;width:8%;min-width:48px;background:#d6e5d8;border:0;border-radius:50%}#stickerGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.sticker{background:#fff8e7;border-radius:18px;padding:5px}.sticker svg{display:block;width:100%;max-height:140px}.sticker.unseen svg{filter:brightness(0);opacity:.16}#storySaved{position:absolute;left:2%;top:2%;color:#947159;font-size:28px}#storySticker{position:absolute;left:.5%;bottom:2%;width:5.5%;z-index:5;background:#fff4c9;border-radius:50%;pointer-events:none}#storyCargo{position:absolute;left:2%;top:43%;width:5%;z-index:5;pointer-events:none}#storyOffer[hidden],#openStickerBook[hidden],#stickerBook[hidden],#storySticker[hidden],#storyCargo[hidden],#storySaved[hidden]{display:none!important}
+
+/* Public release uses pictures and synthesized effects, no recorded speech. */
+#say,#outsideSay{display:none!important}#game[data-guide=stop] #brake{filter:brightness(1.2) drop-shadow(0 0 6px #ffe06a)}
+
+/* public2: visible viewport is the single geometry authority; never crop photos. */
+:root{--safe-top:env(safe-area-inset-top,0px);--safe-right:env(safe-area-inset-right,0px);--safe-bottom:env(safe-area-inset-bottom,0px);--safe-left:env(safe-area-inset-left,0px)}
+#cockpit,#outsideScene>img{object-fit:contain}
+#signalChoices{left:41%;right:auto;top:39%;width:24%;min-width:0;max-width:none;gap:0}
+#signalChoices button{display:flex;align-items:center;justify-content:center;padding:0;width:32%;height:auto;aspect-ratio:1.3;flex:0 0 32%;min-width:44px;min-height:44px;line-height:1}
+#signalChoices button svg{display:block;width:55%;height:55%;pointer-events:none;flex:none}
+#rearSlideButton{flex-direction:column;flex-wrap:nowrap;align-items:center;justify-content:center;padding:4px}
+#rearSlideButton span{white-space:nowrap;font-size:clamp(10px,calc(var(--game-vw,1vw) * 1.35),20px)}
+#weatherControls button{padding:3px;white-space:nowrap;font-size:clamp(10px,calc(var(--game-vw,1vw) * 1.1),16px)}
+
+html,body{touch-action:manipulation}body{padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+
+#meterSignals span{display:flex;width:1em;height:1em}#meterSignals svg{display:block;width:100%;height:100%}#meterSignals .lit svg{filter:drop-shadow(0 0 3px #50ff55)}#rearSlideButton{min-width:78px}
+
+#storyOffer[data-fresh=true]{width:24%;display:grid;grid-template-columns:1fr 1fr}#storyOffer[data-fresh=true] button{width:100%}#storyOffer button[hidden]{display:none}#storyPassenger,#storyHelmet{touch-action:manipulation}
+
+#storyCargo[data-exchange=true]{width:7%;background:#fff2c9;border:2px solid #b1c5ae;border-radius:24%;animation:storyExchange .75s ease-in-out 2}@keyframes storyExchange{50%{transform:translateY(-5px)}}@media(prefers-reduced-motion:reduce){#storyCargo[data-exchange=true]{animation:none}}
+
+/* Keep the entire moving rear handle and the front entry clear of mission choices. */
+#game[data-outside=true] #storyOffer{left:auto;right:2%;top:34%}
+
+/* Child-readable controls retain the right footwell and real DOM hit areas. */
+.pedal{background:#267f7c;border:3px solid #fff0c5;border-radius:26px;padding:5px;box-shadow:0 5px 0 #153f43,0 7px 12px #0006;transform:none;overflow:hidden;transition:transform .12s,box-shadow .12s}
+.pedal svg{display:block;width:100%;height:100%;pointer-events:none}
+#brake{left:72.5%;top:86.5%;width:10%;height:12%;min-width:44px;min-height:44px;background:#bd715f;border-radius:14px}
+#gas{left:86%;top:86%;width:10.5%;height:12.5%;min-width:44px;min-height:44px}
+.pedal.pressed{transform:translateY(3px) scale(.97);box-shadow:0 2px 0 #153f43;filter:brightness(1.08)}
+.pedal:focus-visible{outline:4px solid #ffe070;outline-offset:3px}
+.pedal .trail{opacity:0;transition:opacity .2s}.pedalRoad{stroke-dashoffset:var(--pedal-road-offset,0)}
+#game[data-pedal-tier="1"] .trail1,#game[data-pedal-tier="2"] .trail1,#game[data-pedal-tier="2"] .trail2,#game[data-pedal-tier="3"] .trail{opacity:1}
+
+#game[data-pedal-motion=slowing] #brake{box-shadow:0 3px 0 #663d36,inset 0 0 0 3px #ffe2b6}
+.stopPalm{transform-origin:120px 65px;transition:transform .25s}#game[data-pedal-motion=slowing] .stopPalm{transform:translateX(-4px)}#game[data-pedal-motion=stopped] .stopPalm{transform:translateX(-8px)}
+#game[data-pedal-motion=off] .pedal{filter:saturate(.35) brightness(.75)}
+#game[data-guide=go] #hand{left:85.85%;top:90%;width:5.5%}#game[data-guide=stop] #hand{left:72.25%;top:90%;width:5.5%}
+@media(prefers-reduced-motion:reduce){.pedalRoad{stroke-dashoffset:0}.pedal,.stopPalm,.pedal .trail{transition:none}}
+
+#game[data-pedal-motion=slowing] #brake.pressed{box-shadow:0 1px 0 #663d36,inset 0 0 0 3px #ffe2b6}

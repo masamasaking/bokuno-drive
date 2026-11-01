@@ -1,0 +1,166 @@
+{
+  "index.html": {
+    "sha256": "e5bb409757cc1c0fa012be13d8b7b4d10d2c77d443f43a2ef5be79a313183914",
+    "bytes": 13250
+  },
+  "src/accessories.mjs": {
+    "sha256": "4c12e828a2d77117c62fac0f9efe45612a5df24e4f0e14ee83b0e565f609bd5b",
+    "bytes": 7811
+  },
+  "src/adventure-world.mjs": {
+    "sha256": "457cf1abf50fe1001f2816cbaddf573196db7b010d5f78da2bfdb58501ca0f6f",
+    "bytes": 14472
+  },
+  "src/adventure.mjs": {
+    "sha256": "08755234321c8eba1d25cea97a48130cf95eb2feca40c721dde84fdaabf97cc4",
+    "bytes": 6308
+  },
+  "src/app.mjs": {
+    "sha256": "c7868e05e1968b992ce57b502670159561f54f524faea90fd32d5d78aaad85a9",
+    "bytes": 18412
+  },
+  "src/drive.mjs": {
+    "sha256": "784a6a36f656a8d943c0c2d32e895f6befa3954ec463e4915663c8157750f10d",
+    "bytes": 1980
+  },
+  "src/hold-action.mjs": {
+    "sha256": "d0ae81579d5c1f22d931eda35107edcdb8ca6db5ad30460db66a05bc48d5fac0",
+    "bytes": 1322
+  },
+  "src/journey-ui.mjs": {
+    "sha256": "74ab3647738764e5f87393335745dc8891ea599e2bb85de04fdb41e26ee7378f",
+    "bytes": 2529
+  },
+  "src/journey.mjs": {
+    "sha256": "f9d592faac238f58fe953f4ca530e190075274e166bc70770535c396c915e40d",
+    "bytes": 8603
+  },
+  "src/joy-drive.mjs": {
+    "sha256": "8923693ffbcb22f7632a395304eec778338fea0800ed582bc00acd7ef4a0ac81",
+    "bytes": 3134
+  },
+  "src/joy-world.mjs": {
+    "sha256": "3a9caa56fed7d5410314bacc7a061d39b99959c8efeb0b44128610f8aa0a73c9",
+    "bytes": 3969
+  },
+  "src/long-drive.mjs": {
+    "sha256": "1fcdac365adeb4f654bab71e8194f7e628c1b358306a2d4094d9ebce9ac06491",
+    "bytes": 7386
+  },
+  "src/pause-coordinator.mjs": {
+    "sha256": "9cf541dd8c4b3729130bea3484348a29cefb4a066306c8c384b85ae7ae99158c",
+    "bytes": 1396
+  },
+  "src/pedals.mjs": {
+    "sha256": "044d0dec2bbc40f628684f3380440c88a116d15e660fdf23b563663efc50ff8f",
+    "bytes": 737
+  },
+  "src/play-drive.mjs": {
+    "sha256": "0948c9513ec9e16836061797117f95878df2245422ef73c70ef0b2a1b95c534f",
+    "bytes": 7487
+  },
+  "src/play-world.mjs": {
+    "sha256": "59954a104cd488e34268b3e8f5251bbfe139389cd8b04379d1255134f41a44d3",
+    "bytes": 11355
+  },
+  "src/road-view.mjs": {
+    "sha256": "b6ce2bd801c4f8a3dc99ef2bf4b50d6902b2a99a6d1d49c20166840824caf9e9",
+    "bytes": 2175
+  },
+  "src/routes.mjs": {
+    "sha256": "35596965924ff738dfcde966a91fe547b2fc1a98436eee59180a5c4060fb1e5a",
+    "bytes": 6098
+  },
+  "src/signals.mjs": {
+    "sha256": "f95d607e6613cb6e7bb35f8fb2cadfb7ddfcaccb9e0c1c6935835272c395a9e3",
+    "bytes": 787
+  },
+  "src/story-icons.mjs": {
+    "sha256": "0844dee059465ebf6482660ec3e7e7f8e46d1795317f46a2e3b418c4a122021b",
+    "bytes": 7499
+  },
+  "src/story-ui.mjs": {
+    "sha256": "eada55259ce3fff9315352f8867770f4bbaed87db15a468398a2003753257bbb",
+    "bytes": 3853
+  },
+  "src/story-world.mjs": {
+    "sha256": "ce036de5a00d0ade239dd6087b36986187da6f5fb5ff25b4f989a2f455273798",
+    "bytes": 3184
+  },
+  "src/story.mjs": {
+    "sha256": "b2f48e0163767b6c9ff0e961f2458796fde824906c502d387d89505e2363f732",
+    "bytes": 10194
+  },
+  "src/style.css": {
+    "sha256": "291cf869eff209efb33814813f6f01467f266cd47d6c29dac9de65eb1e4c914d",
+    "bytes": 30763
+  },
+  "src/world.mjs": {
+    "sha256": "ddbbd07f0de1e284d7074b85c152909b21196121156bc43f943629a679d8282e",
+    "bytes": 7304
+  },
+  "assets/cockpit.png": {
+    "sha256": "1dd8f5083457c3efa00c75855aab106599bbf0ca1ef99453e1a747214f44add4",
+    "bytes": 1939500
+  },
+  "assets/exterior-driver-public.png": {
+    "sha256": "17e7564b9e89a58886ef4280521b181172f8447f170148d4dfef463584252a9b",
+    "bytes": 2822273
+  },
+  "assets/exterior-parked-public.png": {
+    "sha256": "a57cacf1d1e3df161637cfd983d871da555e9f5256657aa1295b5ad24f67a3fb",
+    "bytes": 2830130
+  },
+  "assets/exterior.png": {
+    "sha256": "bf33ff94232efb17fdf3d79eebcecbde416a4b819c9cd3e40e44b27ce1d04dad",
+    "bytes": 2611031
+  },
+  "assets/fields-long-drive.png": {
+    "sha256": "acc938a5a8b4f7594f89d2b91b3ea74278d49416c96d89bea7c39b861a9dcb20",
+    "bytes": 3188454
+  },
+  "assets/landscape.png": {
+    "sha256": "7fe9a091c05340e3e265bd44f10e909b0f42922c747542a4b93a227b3b049693",
+    "bytes": 2639188
+  },
+  "assets/rearSurface.png": {
+    "sha256": "35df8c9c7bfec9d8dd3ffed8520ac288ded458ae5455e87bc9c1b36fa53a089a",
+    "bytes": 4100324
+  },
+  "assets/tree.png": {
+    "sha256": "e37d19b0b23708c1f790a2aaafb39ff520ccfe505ebb0f1e8f826457ce559813",
+    "bytes": 2465937
+  },
+  "assets/wheel-fictional-v1.png": {
+    "sha256": "bc009804d03e07ee76798185618a020adc6570e40ce74166a5275bee95616606",
+    "bytes": 1982229
+  },
+  "src/viewport.mjs": {
+    "sha256": "0afa6b59e4d9558c41ac4107fb277166eafae5641c88904e843421adddbd8d0b",
+    "bytes": 469
+  },
+  "src/pedal-visual.mjs": {
+    "sha256": "1b58d8415877dac4561c47e2918ffbb350eeb536722a5afb14b7d415cc7c2c33",
+    "bytes": 646
+  },
+  "manifest.webmanifest": {
+    "sha256": "11f9f784a048398ff0b9476789994792de28fc041c876c1aa9764f9a148bee05",
+    "bytes": 490
+  },
+  "assets/app-icon-180.png": {
+    "sha256": "d950ba97077322c5dd8a344128b487f8a460f3b92f48f2329b4472d939a9fd2c",
+    "bytes": 1060
+  },
+  "assets/app-icon-192.png": {
+    "sha256": "a94d8163290806ad08ef7401c49b0285a24e672e345056f9b222880415dfdbda",
+    "bytes": 1139
+  },
+  "assets/app-icon-512.png": {
+    "sha256": "a08293af9fefd35e8b817e00cb6becdc2d619219f5a717866170ecceb8d2f1cc",
+    "bytes": 3355
+  },
+  "assets/rear-cabin-public3.png": {
+    "sha256": "e806c76fd535a4d7ada2497481ab7f9032cf5fb995cf4fbfe8fc22afe3a8adf2",
+    "bytes": 2769785
+  }
+}

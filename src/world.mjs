@@ -1,0 +1,36 @@
+import {STOP_LINE,LOT_AT,CONES} from './journey.mjs?rev=public4-20261101';
+import {roadCenter,roadSlope} from './long-drive.mjs?rev=public4-20261101';
+import {sceneryPositions} from './drive.mjs?rev=public4-20261101';
+export class World {
+ constructor(canvas,images){this.canvas=canvas;this.ctx=canvas.getContext('2d');this.images=images}
+ paint(s){const {canvas,ctx,images}=this;ctx.save();ctx.scale(canvas.width/1448,canvas.height/1086);ctx.clearRect(0,0,1448,1086);
+ const parkingX=(s.carX||0)+(s.reverseProgress?0:s.lane);const horizon=188,vanish=724-s.look*260;const background=(theme,alpha)=>{ctx.globalAlpha=alpha;const fields=theme===1;ctx.drawImage(fields?images['fields-long-drive']:images.landscape,-76-s.look*110,fields?-530:-650,1600,1200);ctx.globalAlpha=1};background(s.theme||0,1);if(s.longDrive&&s.themeBlend>0)background((s.theme+1)%3,s.themeBlend);
+ // Source photograph provides real asphalt texture. Project each scanline onto the road plane.
+ const project=(x,z)=>{const bend=s.longDrive?roadCenter(s.distance+z)-roadCenter(s.distance)-roadSlope(s.distance)*z:0;const dx=x+bend-parkingX,a=s.heading||0,depth=Math.max(.4,dx*Math.sin(a)+z*Math.cos(a));return {x:vanish+(dx*Math.cos(a)-z*Math.sin(a))*820/depth,y:horizon+800/depth}};
+ for(let y=horizon+5;y<600;y+=2){const z=800/(y-horizon),left=project(!s.longDrive&&s.distance>LOT_AT-16?-8:-5.6,z),right=project(!s.longDrive&&s.distance>LOT_AT-16?8:5.6,z);const sy=900+((z+s.distance)*10%178);ctx.fillStyle='#88857e';ctx.fillRect(left.x,y,right.x-left.x,2.5);ctx.globalAlpha=.48;ctx.drawImage(images.landscape,540,sy,370,2,left.x,y,right.x-left.x,2.5);ctx.globalAlpha=1}
+ const poly=(pts,fill)=>{ctx.fillStyle=fill;ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();ctx.fill()};
+ for(let z=2;z<170;z+=3)for(const side of [-1,1])poly([project(side*5.5,z+3),project(side*5.6,z+3),project(side*5.6,z),project(side*5.5,z)],'#e4e0ca');
+ // Short road-edge marks give readable near-field flow without camera shake.
+ for(let wz=Math.floor(s.distance/6)*6;wz<s.distance+100;wz+=6){const z=wz-s.distance;if(z<2)continue;for(const side of [-1,1])poly([project(side*5.25,z),project(side*5.4,z),project(side*5.4,z+1.7),project(side*5.25,z+1.7)],'#f0e9ce')}
+ // World indices survive period boundaries; near objects never reset or change kind.
+ const objects=sceneryPositions(s.distance,10,24);for(let i=objects.length-1;i>=0;i--){const {z,index}=objects[i];const objectTheme=Math.floor((index*10+8)/600)%3;if(s.longDrive&&objectTheme===1&&index%3)continue;if(z<2||(!s.longDrive&&s.distance>LOT_AT-16&&z<20))continue;for(const side of [-1,1]){const p=project(side*(7.2+(index%3)*.15),z);const height=4200/z,width=height*2/3;ctx.globalAlpha=Math.min(1,Math.max(0,(240-z)/35));ctx.drawImage(images.tree,p.x-width/2,p.y-height,width,height)}}ctx.globalAlpha=1;
+ if(s.longDrive){for(let wz=Math.floor(s.distance/12)*12;wz<s.distance+100;wz+=12){if(Math.floor(wz/600)%3!==1)continue;const z=wz-s.distance;if(z<2)continue;for(const side of [-1,1]){const a=project(side*6.4,z),b=project(side*6.4,z+12);ctx.strokeStyle='#9f8c6a';ctx.lineWidth=Math.max(1,12/z);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(a.x,a.y-80/z);ctx.lineTo(b.x,b.y-80/(z+12));ctx.stroke()}}}
+ this.paintRoadFeatures(s,ctx,project);ctx.restore()}
+ paintRoadFeatures(s,ctx,project){
+ const line=(x1,z1,x2,z2,color,width=4)=>{if(z1<=1||z2<=1)return;const a=project(x1,z1),b=project(x2,z2);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()};
+ for(const cone of (s.cones||CONES)){const z=cone.z-s.distance;if(z<1.6||z>80)continue;const p=project(cone.x,z),h=750/z,w=h*.7;ctx.save();ctx.translate(p.x,p.y);ctx.fillStyle='#2229';ctx.beginPath();ctx.ellipse(0,0,w*.8,h*.12,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#333b35';ctx.fillRect(-w*.65,-h*.08,w*1.3,h*.12);const grad=ctx.createLinearGradient(-w/2,0,w/2,0);grad.addColorStop(0,'#b34d12');grad.addColorStop(.4,'#ffb259');grad.addColorStop(1,'#c55717');ctx.fillStyle=grad;ctx.beginPath();ctx.moveTo(-w*.48,0);ctx.lineTo(-w*.08,-h);ctx.lineTo(w*.08,-h);ctx.lineTo(w*.48,0);ctx.closePath();ctx.fill();ctx.fillStyle='#fff6db';ctx.beginPath();ctx.moveTo(-w*.22,-h*.65);ctx.lineTo(w*.22,-h*.65);ctx.lineTo(w*.3,-h*.4);ctx.lineTo(-w*.3,-h*.4);ctx.fill();ctx.restore()}
+ const z=(s.stopLine??STOP_LINE)-s.distance;
+ if(!s.passedSignal&&z>1){line(-5.4,z,5.4,z,'#fff9dd',Math.min(15,40/z));const scale=Math.min(1.15,10/z),cx=project(0,z).x,cy=Math.max(48,145-80*scale),w=260*scale,h=80*scale;ctx.strokeStyle='#777b71';ctx.lineWidth=9*scale;ctx.beginPath();ctx.moveTo(cx+w/2,cy+h/2);ctx.lineTo(cx+w*.9,cy+h/2);ctx.lineTo(cx+w*.9,project(2,z).y);ctx.stroke();ctx.fillStyle='#29332e';ctx.fillRect(cx-w/2,cy,w,h);['green','yellow','red'].forEach((color,i)=>{ctx.beginPath();ctx.arc(cx-w*.33+i*w*.33,cy+h/2,25*scale,0,Math.PI*2);ctx.fillStyle=s.light===color?(color==='red'?'#ff4d3f':'#53ef92'):'#48544a';ctx.shadowBlur=s.light===color?14:0;ctx.shadowColor=ctx.fillStyle;ctx.fill()});ctx.shadowBlur=0;}
+ // The parking bay and rear camera use identical fixed world coordinates.
+ if(!s.longDrive&&s.distance>LOT_AT-20){const carX=-3.6*(s.reverseProgress||0);for(const x of [-5.1,-2.1])line(x,LOT_AT-9-s.distance,x,LOT_AT-2-s.distance,'#fffbe4',5);line(-5.1,LOT_AT-9-s.distance,-2.1,LOT_AT-9-s.distance,'#fffbe4',5);if(!s.longDrive&&s.distance>LOT_AT-16){const p=project(-2.5,LOT_AT-s.distance+8);ctx.fillStyle='#3a826b';ctx.fillRect(p.x-28,p.y-100,56,62);ctx.fillStyle='#fffce9';ctx.font='bold 44px sans-serif';ctx.fillText('P',p.x-15,p.y-54)}}
+ }
+ paintRear(s,canvas){if(s.gear!=='R')return;const ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);ctx.drawImage(this.images.rearSurface,0,0,w,h);const carX=s.carX||0,horizon=h*.22;const project=(x,worldZ)=>{const dx=x-carX,dz=worldZ-s.distance,a=s.heading||0,z=Math.max(.5,-(dx*Math.sin(a)+dz*Math.cos(a)));return {x:w/2+(dx*Math.cos(a)-dz*Math.sin(a))*w*.65/z,y:horizon+h*.95/z}};
+ // Keep distant/near clipped ground segments consistent instead of drawing a separate camera movie.
+ for(let y=horizon;y<h;y+=3){ctx.globalAlpha=.45;const z=h*.95/Math.max(1,y-horizon),sy=370+((z+s.distance)*60%710);ctx.drawImage(this.images.rearSurface,0,sy,1448,2,0,y,w,3)}ctx.globalAlpha=1;
+ const segment=(x1,z1,x2,z2,color,width)=>{if(z1>=s.distance-.4&&z2>=s.distance-.4)return;const a=project(x1,Math.min(z1,s.distance-.4)),b=project(x2,Math.min(z2,s.distance-.4));ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()};
+ for(const x of [-5.1,-2.1])segment(x,LOT_AT-9,x,LOT_AT-2,'#fffdec',7);segment(-5.1,LOT_AT-9,-2.1,LOT_AT-9,'#fffdec',7);
+ // Ground texture patches share the same projection as the bay and move with the car.
+ for(let zz=LOT_AT-20;zz<LOT_AT;zz+=1.5)for(let xx=-9;xx<=9;xx+=1.4){if(zz>s.distance-.6)continue;const p=project(xx,zz);ctx.fillStyle='rgba(245,235,212,.32)';ctx.fillRect(p.x,p.y,Math.max(1,7/(s.distance-zz)),2)}
+ ctx.strokeStyle=s.phase==='parked' ?'#75edaa':'#f2d866';ctx.lineWidth=3;for(const side of [-1,1]){ctx.beginPath();ctx.moveTo(w/2+side*w*.32,h*.93);ctx.lineTo(w/2+side*w*.15+s.angle*24,h*.48);ctx.stroke()}ctx.fillStyle='#242d29';ctx.fillRect(w*.15,h*.93,w*.7,h*.07);
+ }
+}
