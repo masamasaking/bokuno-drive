@@ -9,6 +9,8 @@ Node.js 22以降（組み込みtest runner）、Python 3、Gitを使用。アプ
 npm test
 npm start
 ```
+現在の挙動を固定する特性テストは `npm run test:characterization`（既存とまとめて `npm run test:all`）。詳細は[tests/characterization/README.md](tests/characterization/README.md)。
+
 http://127.0.0.1:8100/ を開きます。端末内localStorageにシール・依頼状態を保存。ログイン・分析・サーバー保存はありません。
 
 ## 管理方針
