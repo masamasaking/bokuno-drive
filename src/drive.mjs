@@ -1,5 +1,6 @@
+import {FULL_PLAY} from './play-mode.mjs?rev=public4-20261101';
 export class Drive {
- constructor(){this.reset()}
+ constructor({playMode=FULL_PLAY}={}){this.playMode=Object.freeze({...FULL_PLAY,...playMode});this.reset()}
  reset(){Object.assign(this,{moving:false,angle:0,look:0,distance:0,lane:0,curve:0,drag:null,blocked:false,guide:'wheel',brakeHeld:false,turnSeen:false})}
  accelerate(){if(this.blocked||this.brakeHeld||Math.abs(this.look)>.06||this.drag?.activeLook)return false;this.moving=true;this.guide='stop';return true}
  brake(){this.moving=false;this.guide=Math.abs(this.look)>.06?'front':null}

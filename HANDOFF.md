@@ -1,10 +1,11 @@
-# シエンタZ外観反映完了 / 2026-11-02
-ユーザー画像確認後、公開URLとprivate GitHub mainへの明示承認取得済み。初回の配備/push拒否は追加承認で解消。外観commit26241c0、作業branch visual/sienta-z-review。旧public4=47327e1を保持。
-公開URL: https://bokuno-drive.masaking925.workers.dev/
-2026-11-02 08:43 UTC配備成功。deployments APIで100% version 95258c33-26e6-47b6-8903-4a529c4ab9afを確認。CLIは41配信アセット中3新規アップロード/38再利用（driverとparkedは同一バイト）。distは41実行ファイル+_headersのみを照合。
-変更: 外観3PNGを既存素材からbuilt-in image_gen編集。ベージュ・架空ロゴ・車体形状を保ち丸いZ風LEDライト/黒い前バンパーへ。index.htmlの旧ライト飾り線2本削除。操作/速度/機能/文言/乗降口/後席座標は変更なし。
-検証: 既存npm test277/277、package成功。docs/sienta-z-20261102-manifest.jsonのSHAとdist全件一致。public4から実行差分は外観3PNGとHTMLのみ。前/斜め/右前開口と後席閉/半開/全開は素材・静止合成で目視。実ゲームスクショではない。
-限界: 過去HTTP403/1010・CUA拒否を迂回せず、公開HTTP/ブラウザ/GUI未使用。実ブラウザ描画・iPad操作は未確認。配備成功はCLI+管理APIでの確認。
-復旧: 前version fc6873d3-be05-4ae3-bf60-11e0122648d3。隣release/にpublic4 bundle/tar控え、docs/OPERATIONS.mdに戻し方。復旧は未実行。元の前日作業フォルダ/別ゲーム未変更。
-Library保存・存在確認済: 比較 libfile_fe377379bb3c81919ad9402841d8929f、斜め前 libfile_d2867821489881918cd5e984786e9655、後席全開 libfile_d7a9b5d2717881918cac400dd3534b46、半開 libfile_32d7917edcc881919b0e89e814c6830b。隣review/に画像とrender.swift。
-この引継ぎcommitをprivate masamasaking/bokuno-drive mainへ通常pushしremoteSHA照合する。自動デプロイなし、forceなし。
+# シンプル操作レビュー / 2026-11-02
+未公開・pushなし。ユーザー承認範囲は追加修正/検証/画像レビューまで。基点private main=19a123a、公開version=95258c33-26e6-47b6-8903-4a529c4ab9afを開始時読取確認。branch polish/simple-drive-review。シエンタ外観を含む全画像SHAは基点から不変。
+変更: src/play-mode.mjsにFULL_PLAY/SIMPLE_PLAY/DEFAULT_PLAY。アプリ既定SIMPLE、クラス既定FULLで既存再利用を保持。画面切替ボタンなし。フラグはインスタンス生成時固定/resetでも維持。
+SIMPLE: ギア/ウインカーボタン・メーター表示・関連案内非表示。hidden+disabled+handlerガードで入力無効。始動完了で内部D、アクセル発進、停止時の降車は内部P。始動前/途中は発進不可、始動キャンセル・発進前OFF・発進後OFF不可を維持。写真に写る物理シフトは画像の一部で操作領域ではない。
+分岐自動減速だけ無効。手動ブレーキ/信号/踏切/洗車/前走車/障害物制御は維持。従来カード案内を残し、新モードは実道路座標の路面矢印+遠景の枠なし行き先絵。おつかい目的地絵も維持。路面矢印は分岐通過後も45m保持。高速の操舵意図判定は既存ロジック維持。
+検証: npm test288/288（既存277+新規11、既存app harnessへ非表示/入力無効確認追加）。両モード、始動キャンセル/再乗車/停止/信号/踏切、全11道路で60km/h左右直進選択、全道路の有限描画/境界通過確認。package42実行ファイル+headers、全SHA照合。docs/simple-play-review-manifest.json保存。
+画像: 隣review/のrender-simple.mjsで実CanvasをNode native canvas描画、操作部を静止合成。ブラウザスクショではなくCSS精密再現も保証しない。前後画像は従来/新設定の同じ場面。Library upload/list存在確認済:
+比較 libfile_7862731722648191b7ea7e24e77c2c46
+分岐近景 libfile_656611b494b8819186266ade66daba98
+限界: 公開HTTP/CUA拒否を迂回せずブラウザ/GUI未使用。実端末タッチ/動的見え方/子の理解は未確認。追加AIなし。review-tools/の描画依存はリポ外、配布対象外。
+次: 親が画像レビュー。公開とpushは追加承認後のみ。前回の公開復旧情報はdocs/OPERATIONS.md参照。

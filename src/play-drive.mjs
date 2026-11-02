@@ -17,7 +17,7 @@ export class PlayDrive extends AdventureDrive {
  get trafficStopAt(){return this.crossingClosed?this.distance-this.route.s+158:Infinity}
  trafficStopFor(car){const stop=this.trafficStopAt;return car.z<=stop+.001?stop:Infinity}
  get cruiseSpeed(){let target=this.brakeStage==='stop'?0:SPEEDS[this.speedLevel];const reasons=[];if(!this.route)return target;
- if(this.route.remaining<105&&this.junctionOverrideFor!==this.route.transitions){target=Math.min(target,Math.sqrt(5.5**2+3*Math.max(0,this.route.remaining-22)));reasons.push('junction')}
+ if(this.playMode.junctionSlowdown&&this.route.remaining<105&&this.junctionOverrideFor!==this.route.transitions){target=Math.min(target,Math.sqrt(5.5**2+3*Math.max(0,this.route.remaining-22)));reasons.push('junction')}
  if(this.route.id==='wash'&&this.route.s<165){target=Math.min(target,Math.sqrt(3**2+4.4*Math.max(0,95-this.route.s)));reasons.push('wash')}
  if(this.crossingClosed){target=Math.min(target,Math.sqrt(Math.max(0,4.8*(156-this.route.s))));reasons.push('crossing')}
  for(const car of this.traffic||[]){const gap=car.z-this.distance;if(car.onRoute!==false&&gap>0&&Math.abs(car.lane-this.lane)<1.85){const v=Math.sqrt(Math.max(0,car.speed**2+3.2*(gap-8)));if(v<target){target=v;reasons.push('traffic')}}}
@@ -32,6 +32,6 @@ export class PlayDrive extends AdventureDrive {
  this.updateBranchIntent(dt);this.syncTraffic();const before=this.distance;super.tick(dt);
  if(this.crossingClosed&&this.route.s>=155.95){const excess=Math.max(0,this.route.s-156);this.route.s-=excess;this.route.travel-=excess;this.distance=Math.max(before,this.distance-excess);this.speed=0;this.moving=false;this.clearBrake();this.guide='crossing'}
  if(this.route.id==='crossing'&&this.crossing.open&&!this.moving&&this.gear==='D'&&this.engineOn)this.guide='go';
- this.updateBranchIntent(0);this.junctionAssist=this.route.remaining<105&&this.junctionOverrideFor!==this.route.transitions;this.syncTraffic();
+ this.updateBranchIntent(0);this.junctionAssist=this.playMode.junctionSlowdown&&this.route.remaining<105&&this.junctionOverrideFor!==this.route.transitions;this.syncTraffic();
  }
 }

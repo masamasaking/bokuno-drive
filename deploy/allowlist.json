@@ -13,6 +13,7 @@
   "src/long-drive.mjs",
   "src/pause-coordinator.mjs",
   "src/pedals.mjs",
+  "src/play-mode.mjs",
   "src/play-drive.mjs",
   "src/play-world.mjs",
   "src/road-view.mjs",

@@ -193,3 +193,6 @@ html,body{touch-action:manipulation}body{padding:env(safe-area-inset-top,0px) en
 @media(prefers-reduced-motion:reduce){.pedalRoad{stroke-dashoffset:0}.pedal,.stopPalm,.pedal .trail{transition:none}}
 
 #game[data-pedal-motion=slowing] #brake.pressed{box-shadow:0 1px 0 #663d36,inset 0 0 0 3px #ffe2b6}
+
+/* Disabled play-mode controls must have no layout, pointer or focus targets. */
+#gearGate[hidden],#meterGear[hidden],#meterSignals[hidden],#signalChoices[hidden]{display:none!important;pointer-events:none!important}
