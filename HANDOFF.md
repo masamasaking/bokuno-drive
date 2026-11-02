@@ -1,7 +1,11 @@
-# public4 Git引継ぎ
-開発はいったん停止。public4-20261101をGit管理する専用リポジトリ。ゲームの変更・再デプロイなし。既存公開先はREADME参照。
-実行41ファイルは公開準備済みpublic4のSHAと一致。必要なNodeテスト、仕様、素材来歴要約、起動/検証/配布手順を保存。元作業フォルダと復旧控えはそのまま残してある。
-現機能:始動1.3秒/発進前OFF/P-D/29-43-60と段階ブレーキ、自然分岐と街山海、各寄り道/洗車/踏切/天候、おつかいAパン/B海へ人/Cヘルメット、22シール、任意写真後席、絵ペダル、4:3共通座標/PWA。R拒否/降車P/駐車なし。録音なし、絵とWebAudio。
-既存public4 CC静的2周後277/277合格。実画面・iPad指・音実聴・4歳児理解未確認。CUA current URL禁止と公開HTTP403/1010は継続、別経路で迂回しない。デプロイ成功と実アクセス確認を混同しない。
-含めない:認証・.env・cache・node_modules・個人写真・本人スクショ・録音・旧版tgz・レビュー原文・開発ログ・ローカル絶対パス。生成プロンプト全文も除外。
-再開はREADMEからnpm test/npm start。変更→検証→commit、公開は明示承認後のみ。CI/CDなし。初期タグpublic4と固定manifestを基準にする。詳細docs/SPEC.md、ASSETS.md、OPERATIONS.md。
+# シエンタZ外観レビュー版 / 2026-11-02
+未公開・pushなし。元public4(main 47327e1)は未変更。今回の作業コピーは2026-11-02/task-2/bokuno-drive、branch visual/sienta-z-review。前日の原本に未commit変更はなかった。親による画像確認待ち。
+変更: assets/exterior-driver-public.png、exterior-parked-public.png、exterior.pngを既存生成素材からbuilt-in image_gen編集。ベージュ、架空3本線ロゴ、車体形状を維持し、丸いZ風単眼LEDヘッドランプと黒い前バンパーを追加。driver/parked同一。index.htmlの旧ライト飾り線2本のみ削除。ドア座標・右前乗降・後席内装・ゲーム機能・操作・速度・文言は変更なし。
+検証: 変更前後npm test各277/277。python3 scripts/package.py成功（41実行ファイル+headers、デプロイなし）。1448x1086素材確認、右前開口、後席閉/半開/全開を既存clip/translateのCoreGraphics静止合成で目視。変更前後比較済み。元の固定manifestは履歴として維持。
+制約: 過去の公開HTTP403/1010・CUA明示拒否を迂回せず、公開URL/ブラウザ/GUI未使用。実ゲーム描画・タッチ・動的アニメ・端末試験は未確認。レビュー画像は素材/静止合成であり実ゲームスクショではない。純正寸法再現ではなく既存ゲーム形状を維持。新規課金・権限変更なし。
+レビュー画像は隣のreview/。render.swiftで静止合成再現可能。Library upload/list存在確認済:
+比較 libfile_fe377379bb3c81919ad9402841d8929f
+斜め前素材 libfile_d2867821489881918cd5e984786e9655
+後席全開 libfile_d7a9b5d2717881918cac400dd3534b46
+後席半開 libfile_32d7917edcc881919b0e89e814c6830b
+次は親が画像提示・確認。公開は別途明示承認後のみ。元試作/別ゲーム未調査・未変更。
