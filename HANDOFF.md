@@ -1,5 +1,5 @@
-# シンプル操作レビュー / 2026-11-02
-未公開・pushなし。ユーザー承認範囲は追加修正/検証/画像レビューまで。基点private main=19a123a、公開version=95258c33-26e6-47b6-8903-4a529c4ab9afを開始時読取確認。branch polish/simple-drive-review。シエンタ外観を含む全画像SHAは基点から不変。
+# シンプル操作公開版 / 2026-11-02
+画像確認後、公開サイトとprivate mainへの明示承認取得済み。2026-11-02 09:46 UTC配備成功。現行100% version=0402e267-a7d6-46d9-baec-1b6456f42486を管理API確認。公開URL https://bokuno-drive.masaking925.workers.dev/ 。実装commit0c89604。基点private main=19a123a、公開version=95258c33-26e6-47b6-8903-4a529c4ab9afを開始時読取確認。branch polish/simple-drive-review。シエンタ外観を含む全画像SHAは基点から不変。
 変更: src/play-mode.mjsにFULL_PLAY/SIMPLE_PLAY/DEFAULT_PLAY。アプリ既定SIMPLE、クラス既定FULLで既存再利用を保持。画面切替ボタンなし。フラグはインスタンス生成時固定/resetでも維持。
 SIMPLE: ギア/ウインカーボタン・メーター表示・関連案内非表示。hidden+disabled+handlerガードで入力無効。始動完了で内部D、アクセル発進、停止時の降車は内部P。始動前/途中は発進不可、始動キャンセル・発進前OFF・発進後OFF不可を維持。写真に写る物理シフトは画像の一部で操作領域ではない。
 分岐自動減速だけ無効。手動ブレーキ/信号/踏切/洗車/前走車/障害物制御は維持。従来カード案内を残し、新モードは実道路座標の路面矢印+遠景の枠なし行き先絵。おつかい目的地絵も維持。路面矢印は分岐通過後も45m保持。高速の操舵意図判定は既存ロジック維持。
@@ -8,4 +8,4 @@ SIMPLE: ギア/ウインカーボタン・メーター表示・関連案内非�
 比較 libfile_7862731722648191b7ea7e24e77c2c46
 分岐近景 libfile_656611b494b8819186266ade66daba98
 限界: 公開HTTP/CUA拒否を迂回せずブラウザ/GUI未使用。実端末タッチ/動的見え方/子の理解は未確認。追加AIなし。review-tools/の描画依存はリポ外、配布対象外。
-次: 親が画像レビュー。公開とpushは追加承認後のみ。前回の公開復旧情報はdocs/OPERATIONS.md参照。
+公開直前の再テスト288/288。配布manifest一致、外観全画像不変。private mainへこの配備記録commitを通常pushしremote SHA確認。前version95258c33-26e6-47b6-8903-4a529c4ab9af、隣release/pre-simple-19a123a.bundleとtar.gzに控え。復旧手順はdocs/OPERATIONS.md。

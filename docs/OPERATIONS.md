@@ -17,3 +17,7 @@
 初回は自動承認審査で停止。公開先とprivate mainへの明示承認を追加取得し、2026-11-02 08:43 UTCに配備成功。現行100% version 95258c33-26e6-47b6-8903-4a529c4ab9afをdeployments APIで確認。
 復旧対象ソースはpublic4/47327e1。作業フォルダの隣release/に事前bundleとtar.gzを保存。
 復旧が必要になった場合は既存Wranglerで `wrangler rollback fc6873d3-be05-4ae3-bf60-11e0122648d3 --config deploy/wrangler.json` を使うか、public4を別作業コピーでpackageして再配備する。復旧実行自体は未実施。公開/復旧操作は明示承認範囲内で行う。
+
+## 2026-11-02 シンプル操作公開
+承認済み実装0c89604。2026-11-02 09:46 UTC、version0402e267-a7d6-46d9-baec-1b6456f42486に配備、管理APIで100%有効を確認。288テスト合格、simple-play-review-manifest.jsonと42実行ファイル+headersを照合。全画像不変。実ブラウザ未確認。
+直前の復旧先versionは95258c33-26e6-47b6-8903-4a529c4ab9af、ソース19a123a。隣release/pre-simple-19a123a.bundleとtar.gzに控え。必要時に承認範囲で `wrangler rollback 95258c33-26e6-47b6-8903-4a529c4ab9af --config deploy/wrangler.json`、または19a123aを別作業コピーでpackage・配備する。復旧自体は実行していない。
