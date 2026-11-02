@@ -10,3 +10,10 @@
 
 この整理作業ではゲーム変更・再デプロイを実施していない。自動公開ジョブなし。タグpublic4は初期基準。復旧も別途承認後、タグを別worktreeへ取得して検証・同じ手順で公開する。force pushしない。
 初期素材と実装の固定SHAはdocs/public4-manifest.json。以後の変更時は意図的な差分を確認し配布allowlistと版番号を合わせる。
+
+## 2026-11-02 外観反映準備
+承認対象の外観commit: 26241c0。配布SHAはsienta-z-20261102-manifest.json。
+配備前API読取で現行100% version fc6873d3-be05-4ae3-bf60-11e0122648d3を確認。
+配備命令は自動承認審査で拒否され未実行。現行公開はpublic4のまま。
+復旧対象ソースはpublic4/47327e1。作業フォルダの隣release/に事前bundleとtar.gzを保存。
+復旧が必要になった場合は既存Wranglerで `wrangler rollback fc6873d3-be05-4ae3-bf60-11e0122648d3 --config deploy/wrangler.json` を使うか、public4を別作業コピーでpackageして再配備する。復旧実行自体は未実施。公開/復旧操作は明示承認範囲内で行う。
