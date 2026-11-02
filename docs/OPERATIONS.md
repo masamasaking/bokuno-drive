@@ -14,6 +14,6 @@
 ## 2026-11-02 外観反映準備
 承認対象の外観commit: 26241c0。配布SHAはsienta-z-20261102-manifest.json。
 配備前API読取で現行100% version fc6873d3-be05-4ae3-bf60-11e0122648d3を確認。
-配備命令は自動承認審査で拒否され未実行。現行公開はpublic4のまま。
+初回は自動承認審査で停止。公開先とprivate mainへの明示承認を追加取得し、2026-11-02 08:43 UTCに配備成功。現行100% version 95258c33-26e6-47b6-8903-4a529c4ab9afをdeployments APIで確認。
 復旧対象ソースはpublic4/47327e1。作業フォルダの隣release/に事前bundleとtar.gzを保存。
 復旧が必要になった場合は既存Wranglerで `wrangler rollback fc6873d3-be05-4ae3-bf60-11e0122648d3 --config deploy/wrangler.json` を使うか、public4を別作業コピーでpackageして再配備する。復旧実行自体は未実施。公開/復旧操作は明示承認範囲内で行う。
