@@ -1,6 +1,6 @@
-import {AdventureDrive} from './adventure.mjs?rev=public4-20261101';
-import {Route,ROADS} from './routes.mjs?rev=public4-20261101';
-import {LongDrive,SPEEDS} from './long-drive.mjs?rev=public4-20261101';
+import {AdventureDrive} from './adventure.mjs?rev=reviewed-20261103-r1';
+import {Route,ROADS} from './routes.mjs?rev=reviewed-20261103-r1';
+import {LongDrive,SPEEDS} from './long-drive.mjs?rev=reviewed-20261103-r1';
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 export function trafficChoice(car,id){if(car.kind==='bus'){if(id==='town')return 'straight';if(id==='roundabout')return 'right';if(id==='wash')return 'straight'}else{if(id==='town')return 'left';if(id==='mountain')return 'straight';if(id==='tunnel')return 'left'}const target=car.kind==='bus'?'town':'mountain';for(const c of ['straight','left','right'])if(ROADS[ROADS[id].links[c]].region===target)return c;return 'straight'}
 export function cloneRoute(route){return Object.assign(new Route(),JSON.parse(JSON.stringify(route)))}

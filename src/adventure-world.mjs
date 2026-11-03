@@ -1,6 +1,6 @@
-import {World} from './world.mjs?rev=public4-20261101';
-import {ROADS,CHOICES} from './routes.mjs?rev=public4-20261101';
-import {cameraPoint,screenPoint,clipNear,roadSections,junctionView,branchPoint} from './road-view.mjs?rev=public4-20261101';
+import {World} from './world.mjs?rev=reviewed-20261103-r1';
+import {ROADS,CHOICES} from './routes.mjs?rev=reviewed-20261103-r1';
+import {cameraPoint,screenPoint,clipNear,roadSections,junctionView,branchPoint} from './road-view.mjs?rev=reviewed-20261103-r1';
 const W=1448,H=1086;
 const rounded=(c,...args)=>{if(typeof c.roundRect==='function')c.roundRect(...args);else c.rect(...args.slice(0,4))};
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -10,7 +10,7 @@ export class AdventureWorld extends World {
  const project=(offset,z,choice=route.choice,height=0)=>screenPoint(cameraPoint(route.at(z,choice),offset,origin,s.lane,yaw,height),s.look);
  const polygon=(pts,color)=>{if(pts.some(p=>p.depth!==undefined&&p.depth<1))return;ctx.fillStyle=color;ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();ctx.fill()};
  const mesh=roadSections(route),junction=mesh.junction,previous=route.lastJunction;
- const background=(state,alpha)=>{ctx.save();ctx.globalAlpha=alpha;this.sky(state,ctx,origin);ctx.fillStyle=state.region==='coast'?'#68b9c7':state.region==='town'?'#a6b395':'#78915f';ctx.fillRect(0,skyline,W,600);if(state.region==='coast'){ctx.strokeStyle='#cce9df88';ctx.lineWidth=2;for(let y=200;y<450;y+=19){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}}ctx.restore()};
+ const background=(state,alpha)=>{ctx.save();ctx.globalAlpha=alpha;this.sky(state,ctx,origin);this.terrain(state,ctx,skyline);ctx.restore()};
  const blend=previous?clamp((route.travel-previous.at)/70,0,1):1;
  if(blend<1){background({region:s.region==='mountain'?'mountain':ROADS[previous.from].region,feature:'',headingError:s.headingError,look:s.look},1);background(s,blend)}else background(s,1);
  // Lay every shoulder first, then the complete joined asphalt surface. A sibling
@@ -18,7 +18,9 @@ export class AdventureWorld extends World {
  const strips=mesh.sections.filter(q=>Math.cos(q.a.a-yaw)>.025||Math.cos(q.b.a-yaw)>.025).map(segment=>({...segment,depth:(cameraPoint(segment.a,0,origin,s.lane,yaw).depth+cameraPoint(segment.b,0,origin,s.lane,yaw).depth)/2})).sort((a,b)=>b.depth-a.depth);
  const strip=(segment,left,right,color)=>{const pts=clipNear([cameraPoint(segment.a,left,origin,s.lane,yaw),cameraPoint(segment.a,right,origin,s.lane,yaw),cameraPoint(segment.b,right,origin,s.lane,yaw),cameraPoint(segment.b,left,origin,s.lane,yaw)]);if(pts.length<3)return;polygon(pts.map(p=>screenPoint(p,s.look)),color)};
  for(const q of strips)strip(q,-6.9,6.9,q.a.id==='bridge'?'#b8b5a7':q.a.region==='coast'?'#d8c99a':'#a5ad83');
- for(const q of strips)strip(q,-5.9,5.9,'#667175');
+ // One shared screen-depth gradient keeps branch joins seamless.
+ const asphalt=ctx.createLinearGradient(0,skyline,0,600);asphalt.addColorStop(0,'#788280');asphalt.addColorStop(.42,'#687374');asphalt.addColorStop(1,'#535e60');
+ for(const q of strips)strip(q,-5.9,5.9,asphalt);
  // Leave the open junction clear of overlapping center lines and internal edges.
  for(const q of strips){if(!q.mark)continue;for(const side of [-1,1])strip(q,side*5.70,side*5.82,'#eee7ce');if(Math.floor(q.a.travel/5)%2===0)strip(q,-.055,.055,'#e5e0cb')}
  if(s.playMode.roadGuidance&&(route.choosing||route.lastJunction&&route.travel-route.lastJunction.at<45))this.roadArrows(s,ctx);
@@ -34,18 +36,34 @@ export class AdventureWorld extends World {
  // A tiny destination emblem, no task score or success/failure instruction.
  ctx.save();ctx.globalAlpha=route.choosing?0:.88;ctx.fillStyle='#163d46';ctx.beginPath();rounded(ctx,835,15,225,40,15);ctx.fill();ctx.fillStyle='#fff9df';ctx.font='bold 23px sans-serif';ctx.textAlign='center';ctx.fillText(route.road.name,947,43);ctx.restore();ctx.restore();
  }
+ // Bounded, deterministic light/material cues; no per-frame random grain.
+ terrain(s,c,skyline){
+  const coast=s.region==='coast',town=s.region==='town',g=c.createLinearGradient(0,skyline,0,600);
+  g.addColorStop(0,coast?'#91bec5':town?'#afb69b':'#9ca98b');
+  g.addColorStop(.45,coast?'#659ea9':town?'#8b9b79':'#708963');
+  g.addColorStop(1,coast?'#477d8b':town?'#6e805d':'#516e4d');
+  c.fillStyle=g;c.fillRect(0,skyline,W,600);
+  if(coast){
+   // Short, soft reflections replace full-width ruler-like stripes.
+   c.strokeStyle='#d4e4d744';c.lineWidth=1.5;c.beginPath();
+   for(let row=0;row<12;row++){const y=skyline+8+row*row*1.5;for(let col=0;col<4;col++){const x=col*410+(row%2)*91-90;c.moveTo(x,y);c.quadraticCurveTo(x+45+row*3,y-1.5,x+100+row*7,y);}}
+   c.stroke();
+  }
+ }
  drawTraffic(s,c,project,car,z){this.vehicle(c,project(car.lane,z),car)}
  sky(s,c,origin){const coast=s.region==='coast',mountain=s.region==='mountain';const g=c.createLinearGradient(0,0,0,330);g.addColorStop(0,coast?'#83c9e6':'#8bbbd2');g.addColorStop(1,'#f2ebcc');c.fillStyle=g;c.fillRect(0,0,W,600);
  const drift=-s.headingError*520-s.look*180; c.fillStyle='#fff8eaaa';for(const [x,y,r] of [[180,66,38],[460,98,25],[1030,60,32]]){c.beginPath();c.ellipse(x+drift,y,r*2,r*.6,0,0,Math.PI*2);c.fill()}
- if(mountain&&s.feature==='seaView'){c.fillStyle='#76aeba';c.fillRect(520+drift*.18,160,430,23);for(const side of [-1,1]){c.fillStyle='#789573';c.beginPath();c.moveTo(side<0?-100:1600,350);c.lineTo(side<0?-100:1600,155);c.lineTo(side<0?240:1200,105);c.lineTo(side<0?600:870,183);c.lineTo(side<0?600:870,350);c.fill()}}else if(mountain&&!coast){for(let layer=0;layer<2;layer++){c.fillStyle=layer?'#718f77':'#96a69b';c.beginPath();c.moveTo(-100,250);for(let x=-100;x<=1600;x+=100)c.lineTo(x+drift*(layer+1)*.3,170-60*Math.sin(x/130+layer)**2-layer*15);c.lineTo(1600,350);c.lineTo(-100,350);c.fill()}}
+ if(mountain&&s.feature==='seaView'){c.fillStyle='#76aeba';c.fillRect(520+drift*.18,160,430,23);for(const side of [-1,1]){c.fillStyle='#789573';c.beginPath();c.moveTo(side<0?-100:1600,350);c.lineTo(side<0?-100:1600,155);c.lineTo(side<0?240:1200,105);c.lineTo(side<0?600:870,183);c.lineTo(side<0?600:870,350);c.fill()}}else if(mountain&&!coast){for(let layer=0;layer<2;layer++){const ridge=c.createLinearGradient(0,80,0,270);ridge.addColorStop(0,layer?'#6f8774':'#9aaea5');ridge.addColorStop(1,layer?'#a0b09a':'#c3cbbc');c.fillStyle=ridge;c.beginPath();c.moveTo(-100,250);for(let x=-100;x<=1600;x+=100)c.lineTo(x+drift*(layer+1)*.3,170-60*Math.sin(x/130+layer)**2-layer*15);c.lineTo(1600,350);c.lineTo(-100,350);c.fill()}}
  else if(coast){c.fillStyle='#5eacc1';c.fillRect(0,177,W,200);c.fillStyle='#f4d697';c.beginPath();c.moveTo(0,198);c.quadraticCurveTo(500,187,740,210);c.lineTo(0,270);c.fill();c.fillStyle='#7baca2';c.beginPath();c.moveTo(840+drift,184);c.quadraticCurveTo(990+drift,120,1190+drift,184);c.fill()}
  else {const alpha=c.globalAlpha;c.globalAlpha=alpha*.32;c.drawImage(this.images.landscape,-76+drift*.2,-650,1600,1200);c.globalAlpha=alpha}
  }
  scenery(c,project,o){const {z,p,n,side}=o;const point=project(side*(p.region==='town'?8:8.5),z);if(point.depth<2)return;const k=point.scale; c.save();c.translate(point.x,point.y);
  if(p.id==='tunnel'&&p.s>50&&p.s<215){c.restore();return}
  if(p.id==='bridge'&&p.s>40&&p.s<370){c.restore();return}
+ // Small contact shadows anchor scenery without darkening the road.
+ c.fillStyle='#263c2926';c.beginPath();c.ellipse(side*k*.45,0,k*1.6,k*.22,0,0,Math.PI*2);c.fill();
  if(p.id==='roundabout'&&side<0){c.fillStyle='#6a9c6e';c.beginPath();c.ellipse(0,-k*.3,k*1.7,k*.6,0,0,Math.PI*2);c.fill();c.fillStyle='#f0cf78';for(let j=-1;j<=1;j++){c.beginPath();c.arc(j*k*.7,-k*.7,k*.12,0,Math.PI*2);c.fill()}}
- else if(p.region==='town'&&n%3!==0){const w=k*(2.5+(n%2)),h=k*(3.6+(n%3));c.fillStyle=['#e7c49c','#c8d1c8','#e1b9a1'][Math.abs(n)%3];c.fillRect(-w/2,-h,w,h);c.fillStyle='#777d83';c.beginPath();c.moveTo(-w*.62,-h);c.lineTo(0,-h-k*1.1);c.lineTo(w*.62,-h);c.fill();c.fillStyle='#527e8a';for(let row=0;row<2;row++)for(let col=0;col<2;col++)c.fillRect(-w*.35+col*w*.45,-h+k*.6+row*k*1.3,w*.23,k*.7);c.fillStyle='#7f806f';c.fillRect(-w*.12,-k*1.2,w*.24,k*1.2)}
+ else if(p.region==='town'&&n%3!==0){const w=k*(2.5+(n%2)),h=k*(3.6+(n%3));const wall=c.createLinearGradient(-w/2,-h,w/2,0);wall.addColorStop(0,['#e7cfac','#d3d9ce','#dfc4af'][Math.abs(n)%3]);wall.addColorStop(1,['#bea787','#a7b2a5','#bba08d'][Math.abs(n)%3]);c.fillStyle=wall;c.fillRect(-w/2,-h,w,h);c.fillStyle='#35463b18';c.fillRect(w*.3,-h,w*.2,h);c.fillStyle='#f4ebd03d';c.fillRect(-w/2,-h,w*.025,h);c.fillStyle='#777d83';c.beginPath();c.moveTo(-w*.62,-h);c.lineTo(0,-h-k*1.1);c.lineTo(w*.62,-h);c.fill();c.fillStyle='#34443d30';c.fillRect(-w/2,-h,w,k*.12);c.fillStyle='#52717a';for(let row=0;row<2;row++)for(let col=0;col<2;col++){const x=-w*.35+col*w*.45,y=-h+k*.6+row*k*1.3;c.fillRect(x,y,w*.23,k*.7);c.fillStyle='#c5d8ce66';c.fillRect(x,y,w*.23,k*.09);c.fillStyle='#52717a';}c.fillStyle='#7f806f';c.fillRect(-w*.12,-k*1.2,w*.24,k*1.2)}
  else if(p.region==='coast'){if(n%2===0){c.strokeStyle='#827456';c.lineWidth=Math.max(2,k*.22);c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(k*.4,-k*2,k*.15,-k*3.4);c.stroke();c.fillStyle='#558d68';for(let j=0;j<5;j++){const a=j*Math.PI*.4;c.beginPath();c.ellipse(Math.cos(a)*k*.8,-k*3.4+Math.sin(a)*k*.35,k*1.1,k*.25,a,0,Math.PI*2);c.fill()}}else{c.fillStyle='#c5b99a';c.beginPath();c.ellipse(0,-k*.25,k*.9,k*.4,0,0,Math.PI*2);c.fill()}}
  else{const h=4200/Math.max(2,point.depth);c.drawImage(this.images.tree,-h/3,-h,h*2/3,h)}c.restore();
  }

@@ -1,5 +1,5 @@
-import {LongDrive} from './long-drive.mjs?rev=public4-20261101';
-import {Route,ROADS} from './routes.mjs?rev=public4-20261101';
+import {LongDrive} from './long-drive.mjs?rev=reviewed-20261103-r1';
+import {Route,ROADS} from './routes.mjs?rev=reviewed-20261103-r1';
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 export class AdventureDrive extends LongDrive {
  reset(){super.reset();this.adventure=true;this.route=new Route();this.headingError=0;this.traffic=[{id:'bus',kind:'bus',z:52,lane:-2,baseLane:-2,speed:6.8,desired:6.8},{id:'truck',kind:'truck',z:94,lane:2,baseLane:2,speed:9.5,desired:9.5}];this.trafficAssist=false;this.junctionAssist=false;this.region='town';this.feature='town';this.trafficCycles=0}

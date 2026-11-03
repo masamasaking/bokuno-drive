@@ -1,4 +1,4 @@
-import {Signals,isHornTap} from './signals.mjs?rev=public4-20261101';
+import {Signals,isHornTap} from './signals.mjs?rev=reviewed-20261103-r1';
 export function accessories({state,activity,isSound}){
  const $=s=>document.querySelector(s),game=$('#game'),horn=$('#horn'),signals=new Signals();
  let context,voices=[],press=null,seenHorn=false,seenSignal=false,extra='',guideNext='horn',hornTimer;

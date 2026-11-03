@@ -1,6 +1,6 @@
-import {LANDMARKS} from './story.mjs?rev=public4-20261101';
-import {JoyWorld} from './joy-world.mjs?rev=public4-20261101';
-import {drawPicture} from './story-icons.mjs?rev=public4-20261101';
+import {LANDMARKS} from './story.mjs?rev=reviewed-20261103-r1';
+import {JoyWorld} from './joy-world.mjs?rev=reviewed-20261103-r1';
+import {drawPicture} from './story-icons.mjs?rev=reviewed-20261103-r1';
 export class StoryWorld extends JoyWorld {
  roadToys(s,c){super.roadToys(s,c);const story=s.story;if(!story)return;const r=s.route,{point,quad,submit}=this.geometry(s,c),target=story.target;
  for(const landmark of [LANDMARKS[story.definition.pickup],LANDMARKS[story.definition.dropoff]]){const target=landmark,z=r.id===target.road?target.at-r.s:r.road.links[r.choice]===target.road?r.remaining+target.at:Infinity;if(z>-10&&z<150){const x=-9.5;quad([[x-3,z,0],[x+3,z,0],[x+3,z,4.3],[x-3,z,4.3]],target.picture==='bread'?'#e8d0a2':'#d4c5a9');quad([[x-3.5,z,4.3],[x,z,6],[x+3.5,z,4.3]],'#ad7961');quad([[x-2,z-.1,.4],[x-1,z-.1,.4],[x-1,z-.1,2.5],[x-2,z-.1,2.5]],'#638d91');const p=point(x,z-.15,3.8);if(p.depth>1.2)submit(z,()=>drawPicture(c,target.picture,p.x,p.y,p.scale*2.8),p.depth);if(story.target?.road===landmark.road&&story.mission.guided&&z>0&&z<45)quad([[-5.8,z-7,.01],[-4.7,z-7,.01],[-4.7,z+7,.01],[-5.8,z+7,.01]],'#e9dca4')}}

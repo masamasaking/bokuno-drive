@@ -1,13 +1,14 @@
-import {DEFAULT_PLAY,visibleGuide} from './play-mode.mjs?rev=public4-20261101';
-import {pedalVisual} from './pedal-visual.mjs?rev=public4-20261101';
-import {fitViewport} from './viewport.mjs?rev=public4-20261101';
-import {StoryBook} from './story.mjs?rev=public4-20261101';
-import {storyUI} from './story-ui.mjs?rev=public4-20261101';
-import {bindHoldAction} from './hold-action.mjs?rev=public4-20261101';
-import {PauseCoordinator,isPortrait} from './pause-coordinator.mjs?rev=public4-20261101';
-import {bindPedal} from './pedals.mjs?rev=public4-20261101';
-import {accessories} from './accessories.mjs?rev=public4-20261101';
-import {SPEED_BUILD,SPEEDS} from './long-drive.mjs?rev=public4-20261101';import {journeyUI} from './journey-ui.mjs?rev=public4-20261101';import {StoryWorld as World} from './story-world.mjs?rev=public4-20261101';import {JoyDrive as AdventureDrive} from './joy-drive.mjs?rev=public4-20261101';
+import {wheelPointerAngle,wheelTurnDelta,wheelCrossesHub} from './steering-input.mjs?rev=reviewed-20261103-r1';
+import {DEFAULT_PLAY,visibleGuide} from './play-mode.mjs?rev=reviewed-20261103-r1';
+import {pedalVisual} from './pedal-visual.mjs?rev=reviewed-20261103-r1';
+import {fitViewport} from './viewport.mjs?rev=reviewed-20261103-r1';
+import {StoryBook} from './story.mjs?rev=reviewed-20261103-r1';
+import {storyUI} from './story-ui.mjs?rev=reviewed-20261103-r1';
+import {bindHoldAction} from './hold-action.mjs?rev=reviewed-20261103-r1';
+import {PauseCoordinator,isPortrait} from './pause-coordinator.mjs?rev=reviewed-20261103-r1';
+import {bindPedal} from './pedals.mjs?rev=reviewed-20261103-r1';
+import {accessories} from './accessories.mjs?rev=reviewed-20261103-r1';
+import {SPEED_BUILD,SPEEDS} from './long-drive.mjs?rev=reviewed-20261103-r1';import {journeyUI} from './journey-ui.mjs?rev=reviewed-20261103-r1';import {StoryWorld as World} from './story-world.mjs?rev=reviewed-20261103-r1';import {JoyDrive as AdventureDrive} from './joy-drive.mjs?rev=reviewed-20261103-r1';
 const $=s=>document.querySelector(s),state=new AdventureDrive({playMode:DEFAULT_PLAY}),game=$('#game'),wheel=$('#wheel'),canvas=$('#world');
 const weatherHand=$('#hand').cloneNode(true);weatherHand.id='weatherHand';weatherHand.setAttribute('aria-hidden','true');game.append(weatherHand);
 const rearSlideHand=$('#hand').cloneNode(true);rearSlideHand.id='rearSlideHand';rearSlideHand.setAttribute('aria-hidden','true');rearSlideHand.hidden=true;$('#outsideScene').append(rearSlideHand);
@@ -18,7 +19,7 @@ const pedalBindings=[];let resetHold;let sound=true,unlocked=false,spoken='',las
 const copy={crossing:'でんしゃを<br>みよう',engineStarting:'ブルル…',engine:'ここを<br>ぽちっ',done:'できたね！',avoidRight:'➡ こっちへ<br>くるっと',avoidLeft:'⬅ こっちへ<br>くるっと',enter:'ドアから<br>のろう',driveGear:'⬆ まえへ<br>いこう',reverseGear:'⬇ うしろへ<br>いこう',reverseWheel:'くるっと<br>まわそう',reverseDrive:'ゆっくり<br>バック',parkGear:'■ とめるを<br>さわろう',exit:'とってを<br>さわろう',red:'あかは<br>とまろう',stopFirst:'とまって<br>からね',stayInside:'ここは<br>くるまの なか',laterReverse:'バックは<br>ちゅうしゃじょうで',wheel:'くるっと<br>まわそう',go:'ここで<br>すすもう',stop:'ここで<br>とまろう',front:'まえを<br>みよう'};
 const qa=new URLSearchParams(location.search).has('qa');
 // QA is opt-in and DOM-readable: actual pointer events and frame speeds, never model injection.
-game.dataset.speech='off';game.dataset.build='public4-20261101';game.dataset.engineBuild=SPEED_BUILD;
+game.dataset.speech='off';game.dataset.build='reviewed-20261103-r1';game.dataset.engineBuild=SPEED_BUILD;
 let qaTrace,qaFrames=[],qaEvents=[],qaFrameCount=0;
 if(qa){qaTrace=document.createElement('script');qaTrace.type='application/json';qaTrace.id='qaTrace';game.append(qaTrace);
  for(const type of ['pointerdown','pointerup','pointercancel','click'])game.addEventListener(type,e=>{if(!['gas','brake','gearP','gearD','engineStart','outsideHandle','exitHandle'].includes(e.target.closest('button')?.id))return;qaEvents.push({t:performance.now(),type,target:e.target.closest('button').id,pointerId:e.pointerId,detail:e.detail,trusted:e.isTrusted});qaEvents=qaEvents.slice(-200)},true);
@@ -41,9 +42,9 @@ const pauseVisibility=()=>{if(document.hidden)pause('visibilitychange')};
 window.addEventListener('blur',()=>pause('blur'));document.addEventListener('visibilitychange',pauseVisibility);window.addEventListener('pagehide',()=>pause('pagehide'));
 game.addEventListener('pointerdown',e=>{const first=!unlocked;unlocked=true;if(state.outside&&e.target?.closest?.('#outsideHandle,#storyFree,#openStickerBook'))return;if(state.outside&&storyView?.preview())return;if(first)speak(state.guide)},{capture:true});
 let lastWheel=null;
-function angle(e){const b=wheel.getBoundingClientRect();return Math.atan2(e.clientY-b.top-b.height/2,e.clientX-b.left-b.width/2)}
+function angle(e){return wheelPointerAngle(e,wheel.getBoundingClientRect())}
 wheel.addEventListener('pointerdown',e=>{e.preventDefault();game.dataset.extraGuide='';activity();if(state.begin('wheel',e.pointerId,e.clientX,e.clientY)){lastWheel={clientX:e.clientX,clientY:e.clientY};dragAngle=angle(e);wheel.setPointerCapture(e.pointerId)}});
-wheel.addEventListener('pointermove',e=>{if(state.drag?.kind!=='wheel'||state.drag.id!==e.pointerId)return;lastWheel={clientX:e.clientX,clientY:e.clientY};let next=angle(e),delta=next-dragAngle;if(delta>Math.PI)delta-=2*Math.PI;if(delta< -Math.PI)delta+=2*Math.PI;state.steer(e.pointerId,delta*1.5);dragAngle=next;activity()});
+wheel.addEventListener('pointermove',e=>{if(state.drag?.kind!=='wheel'||state.drag.id!==e.pointerId)return;const bounds=wheel.getBoundingClientRect(),next=wheelPointerAngle(e,bounds),delta=wheelCrossesHub(lastWheel,e,bounds)?0:wheelTurnDelta(dragAngle,next);lastWheel={clientX:e.clientX,clientY:e.clientY};state.steer(e.pointerId,delta);dragAngle=next;activity()});
 for(const type of ['pointerup','pointercancel','lostpointercapture'])wheel.addEventListener(type,e=>state.end(e.pointerId));
 canvas.addEventListener('pointerdown',e=>{const bounds=game.getBoundingClientRect();if(e.clientY>bounds.top+bounds.height*.35)return;game.dataset.extraGuide='';activity();if(state.begin('look',e.pointerId,e.clientX,e.clientY))canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointermove',e=>{if(state.glance(e.pointerId,e.clientX,e.clientY))activity()});for(const type of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(type,e=>state.end(e.pointerId));
 function pedal(el,brake){const act=()=>{game.dataset.extraGuide='';activity();if(brake)state.brake();else state.accelerate();el.classList.add('pressed');setTimeout(()=>el.classList.remove('pressed'),180);sync()};pedalBindings.push(bindPedal(el,{state,brake,act}))}

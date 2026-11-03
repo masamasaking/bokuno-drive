@@ -1,6 +1,6 @@
-import {STOP_LINE,LOT_AT,CONES} from './journey.mjs?rev=public4-20261101';
-import {roadCenter,roadSlope} from './long-drive.mjs?rev=public4-20261101';
-import {sceneryPositions} from './drive.mjs?rev=public4-20261101';
+import {STOP_LINE,LOT_AT,CONES} from './journey.mjs?rev=reviewed-20261103-r1';
+import {roadCenter,roadSlope} from './long-drive.mjs?rev=reviewed-20261103-r1';
+import {sceneryPositions} from './drive.mjs?rev=reviewed-20261103-r1';
 export class World {
  constructor(canvas,images){this.canvas=canvas;this.ctx=canvas.getContext('2d');this.images=images}
  paint(s){const {canvas,ctx,images}=this;ctx.save();ctx.scale(canvas.width/1448,canvas.height/1086);ctx.clearRect(0,0,1448,1086);

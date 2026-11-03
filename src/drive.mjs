@@ -1,4 +1,4 @@
-import {FULL_PLAY} from './play-mode.mjs?rev=public4-20261101';
+import {FULL_PLAY} from './play-mode.mjs?rev=reviewed-20261103-r1';
 export class Drive {
  constructor({playMode=FULL_PLAY}={}){this.playMode=Object.freeze({...FULL_PLAY,...playMode});this.reset()}
  reset(){Object.assign(this,{moving:false,angle:0,look:0,distance:0,lane:0,curve:0,drag:null,blocked:false,guide:'wheel',brakeHeld:false,turnSeen:false})}

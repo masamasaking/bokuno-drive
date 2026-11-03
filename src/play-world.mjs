@@ -1,6 +1,6 @@
-import {AdventureWorld} from './adventure-world.mjs?rev=public4-20261101';
-import {ROADS} from './routes.mjs?rev=public4-20261101';
-import {cameraPoint,screenPoint,clipNear} from './road-view.mjs?rev=public4-20261101';
+import {AdventureWorld} from './adventure-world.mjs?rev=reviewed-20261103-r1';
+import {ROADS} from './routes.mjs?rev=reviewed-20261103-r1';
+import {cameraPoint,screenPoint,clipNear} from './road-view.mjs?rev=reviewed-20261103-r1';
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 export const trainPose=clock=>({visible:clock!==null&&clock>=1&&clock<=12.5,lead:-90+(clock-1)*24,tail:-90+(clock-1)*24-26.8});
 export class PlayWorld extends AdventureWorld {

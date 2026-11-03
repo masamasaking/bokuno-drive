@@ -1,4 +1,4 @@
-import {ROADS,CHOICES,connection} from './routes.mjs?rev=public4-20261101';
+import {ROADS,CHOICES,connection} from './routes.mjs?rev=reviewed-20261103-r1';
 export const ROAD_WIDTH=5.9,NEAR=1.2;
 // Clip in camera space, before perspective division. Never drop a whole strip
 // merely because its inside edge crossed behind the camera during a turn.
