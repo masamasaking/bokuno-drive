@@ -1,4 +1,4 @@
-// Characterization: pins the exact public4 constants and data tables as they are today.
+// Characterization: pins the exact constants and data tables of the current build (reviewed-20261103-r1) as they are today.
 import test from 'node:test';import assert from 'node:assert/strict';
 import {SPEEDS,ENGINE_START_SECONDS,SIGNAL_SPACING,SPEED_BUILD} from '../../src/long-drive.mjs';
 import {ROADS,CHOICES} from '../../src/routes.mjs';
@@ -11,7 +11,7 @@ test('char: speed tiers are 0/8/12/16.67 m/s and the meter shows 0/29/43/60',()=
  assert.deepEqual(SPEEDS.map(v=>Math.round(v*3.6)),[0,29,43,60]);
 });
 test('char: engine start, signal spacing and build id',()=>{
- assert.equal(ENGINE_START_SECONDS,1.3);assert.equal(SIGNAL_SPACING,900);assert.equal(SPEED_BUILD,'public4-20261101');
+ assert.equal(ENGINE_START_SECONDS,1.3);assert.equal(SIGNAL_SPACING,900);assert.equal(SPEED_BUILD,'reviewed-20261103-r1');
 });
 test('char: road graph snapshot (11 roads, lengths, regions, links)',()=>{
  assert.deepEqual(CHOICES,['left','straight','right']);
