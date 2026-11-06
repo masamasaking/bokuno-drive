@@ -1,0 +1,17 @@
+/* Mission-only layout, kept separate from vehicle and sticker-book controls. */
+#storyOffer{flex-wrap:wrap;box-sizing:border-box;color:#25464c}
+#storyOfferTitle{width:100%;grid-column:1 / -1;text-align:center;font-size:clamp(12px,calc(var(--game-vw,1vw) * 1.8),23px)}
+#storyOffer button{flex:1 1 0;min-width:44px;box-sizing:border-box;touch-action:manipulation;color:#25464c}
+#storyOffer svg{max-height:clamp(35px,calc(var(--game-vw,1vw) * 7),88px)}
+#storyOffer .storyChoiceLabel{display:block;font-size:clamp(10px,calc(var(--game-vw,1vw) * 1.35),17px);font-weight:700;line-height:1.25;min-height:2.5em;align-content:center}
+#storyOffer button:focus-visible{outline:4px solid #217c88;outline-offset:2px}
+#storyHint{position:absolute;left:2%;top:32%;width:25%;box-sizing:border-box;z-index:6;display:flex;align-items:center;gap:8px;padding:8px 10px;border:2px solid #8cb8a8;border-radius:16px;background:#fff6e3f2;color:#25464c;pointer-events:none;font-size:clamp(12px,calc(var(--game-vw,1vw) * 1.8),23px);font-weight:700;line-height:1.35}
+#storyHint svg{width:23%;max-height:62px;flex-shrink:0}
+#storyHint[data-phase=stop],#storyHint[data-phase=wait]{border-color:#bc715e;background:#fff1df}
+#storyHint[data-phase=exchange]{background:#fff3c7}
+#game[data-outside=true] #storyHint{left:auto;right:2%;top:34%;width:24%;flex-direction:column;text-align:center;z-index:14}
+#game[data-outside=true] #storyHint svg{width:45%;max-height:100px}
+#storyHint[hidden]{display:none!important}
+
+#storyHint .storyWord{display:inline-block;white-space:nowrap}
+@media(max-height:500px){#storyOffer{padding:5px;gap:5px}#storyOffer button{padding:1px;border-width:2px}#storyOffer .storyChoiceLabel{font-size:10px}#storyHint{padding:5px;gap:5px}}

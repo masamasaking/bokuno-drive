@@ -12,3 +12,8 @@ Aパン屋から家へパン、B人を迎え海の売店へ、C工事現場へ�
 4:3の共通可視領域へ背景/Canvas/操作領域を合わせ、ウインカー中心と一本指の案内を統一。ホーム画面manifest/Apple meta/iconあり。service workerなし。
 縦画面だけの休止は横へ戻すと条件付き自動復帰。手動休憩・blur/visibility/pagehideは勝手に再開しない。離脱即停止。
 録音読み上げは除外。絵と自作WebAudio効果音を使用。実機・子どもの理解、最終合成画面は別途確認が必要。
+
+## シンプル操作（2026-11-02公開）
+アプリ起動時にplay-mode.mjsのDEFAULT_PLAYを使用。SIMPLE_PLAYはmanualGears/turnSignals/junctionSlowdownをfalse、roadGuidanceをtrueにする。FULL_PLAYは従来挙動。将来の遊びモードは生成時に設定を渡す。表示上の切替は設けない。
+始動完了で内部D、停止時に降車要求があれば内部P。ギア入力やウインカー入力は非表示・disabled・handlerガード。始動/OFF/ブレーキ/信号/踏切等の独立条件は維持。写真の物理シフトは操作ボタンではない。
+案内はCanvasの道路座標に沿う矢印と枠なし行き先絵。おつかいの目的地絵も残す。選択はハンドルのみ。レビュー画像は実Canvasと操作部の静止合成であり実ブラウザ検証ではない。

@@ -4,8 +4,9 @@
 //   resolved from index.html, so the harness exercises exactly the instances
 //   app.mjs wires together (plain '../src/x.mjs' imports would create a second,
 //   separate copy of every module).
-// - Composes JoyDrive + StoryBook + PauseCoordinator in the order app.mjs uses
-//   inside its animation frame (state.tick -> story.tick).
+// - Composes JoyDrive({playMode}) + StoryBook + PauseCoordinator in the order
+//   app.mjs uses inside its animation frame (state.tick -> story.tick). The play
+//   mode defaults to the app's DEFAULT_PLAY; pass FULL_PLAY for the original controls.
 // - Drives the game only through the public inputs the UI handlers call:
 //   real bindPedal() on fake elements, wheel begin/steer/end, enter/engine/
 //   shift, pause reasons. It never assigns internal fields such as route.id
@@ -20,9 +21,9 @@ const html = readFileSync(new URL('index.html', root), 'utf8');
 export const BUILD = html.match(/src\/app\.mjs\?rev=([^"']+)/)[1];
 const load = name => import(new URL(`src/${name}.mjs?rev=${BUILD}`, root).href);
 
-const [{JoyDrive}, {StoryBook, STICKERS, STORAGE_KEY}, {PauseCoordinator}, {bindPedal}, {SPEEDS, ENGINE_START_SECONDS}, {ROADS}] = await Promise.all(
-  ['joy-drive', 'story', 'pause-coordinator', 'pedals', 'long-drive', 'routes'].map(load));
-export {JoyDrive, StoryBook, STICKERS, STORAGE_KEY, PauseCoordinator, SPEEDS, ENGINE_START_SECONDS, ROADS};
+const [{JoyDrive}, {StoryBook, STICKERS, STORAGE_KEY}, {PauseCoordinator}, {bindPedal}, {SPEEDS, ENGINE_START_SECONDS}, {ROADS}, {FULL_PLAY, SIMPLE_PLAY, DEFAULT_PLAY, visibleGuide}] = await Promise.all(
+  ['joy-drive', 'story', 'pause-coordinator', 'pedals', 'long-drive', 'routes', 'play-mode'].map(load));
+export {JoyDrive, StoryBook, STICKERS, STORAGE_KEY, PauseCoordinator, SPEEDS, ENGINE_START_SECONDS, ROADS, FULL_PLAY, SIMPLE_PLAY, DEFAULT_PLAY};
 
 export const KMH = v => Math.round(v * 3.6);
 
@@ -50,10 +51,10 @@ class ScenarioError extends Error {}
  * Every method returns `this` so scenarios read as a script.
  */
 export class Session {
-  constructor({dt = 1 / 60, storage = memoryStorage(), traceLimit = 400} = {}) {
+  constructor({dt = 1 / 60, storage = memoryStorage(), traceLimit = 400, playMode = DEFAULT_PLAY} = {}) {
     this.dt = dt;
     this.time = 0;
-    this.state = new JoyDrive();
+    this.state = new JoyDrive({playMode});
     this.storage = storage;
     this.story = new StoryBook(this.state, {storage});
     this.pauses = new PauseCoordinator(this.state);
@@ -70,14 +71,14 @@ export class Session {
     this.gasBinding = bindPedal(this.gasEl, {state: this.state, brake: false, act: act(false)});
     this.brakeBinding = bindPedal(this.brakeEl, {state: this.state, brake: true, act: act(true)});
     this.prev = this.snapshot();
-    this.log('boot', `build=${BUILD}`);
+    this.log('boot', `build=${BUILD} manualGears=${this.state.playMode.manualGears} junctionSlowdown=${this.state.playMode.junctionSlowdown}`);
   }
 
   // ---------------------------------------------------------------- observation
-  /** The guide app.mjs's sync() would display (state guide filtered by story). */
+  /** The guide app.mjs's sync() would display (state guide filtered by story and play mode). */
   get guide() {
     const {state: s, story} = this;
-    return s.notice || story.arrivalGuide || ((story.celebrate > 0 || story.canOffer) && s.guide === 'go' ? '' : s.guide) || '';
+    return visibleGuide(s, s.notice || story.arrivalGuide || ((story.celebrate > 0 || story.canOffer) && s.guide === 'go' ? '' : s.guide) || '');
   }
   get kmh() { return KMH(this.state.speed); }
   get road() { return this.state.route.id; }
@@ -173,7 +174,11 @@ export class Session {
   exit() { this.activity(); this.input('exit', () => this.state.exit()); return this; }
   /** Power button (journeyUI #engineStart). */
   engine() { this.activity(); this.input('engine', () => this.state.toggleEngine()); return this; }
-  shift(gear) { this.activity(); this.input(`shift ${gear}`, () => this.state.shift(gear)); return this; }
+  /** Gear buttons (journeyUI): ignored entirely when the play mode hides manual gears. */
+  shift(gear) {
+    if (!this.state.playMode.manualGears) { this.log('input', `shift ${gear} (no gear buttons in this play mode)`); return this; }
+    this.activity(); this.input(`shift ${gear}`, () => this.state.shift(gear)); return this;
+  }
 
   /** One physical tap: pointerdown + pointerup on the real pedal binding. */
   tap(el, label) { const id = this.nextPointer++; this.log('input', label); el.fire('pointerdown', {pointerId: id}); el.fire('pointerup', {pointerId: id}); return this; }
@@ -222,7 +227,7 @@ export class Session {
   landscape() { if (this.input('landscape', () => this.pauses.clearPortrait())) this.activity(); return this; }
 
   // ---------------------------------------------------------------- composite steps
-  /** Outside -> in -> engine (1.3 s) -> D. Leaves the car stopped in D. */
+  /** Outside -> in -> engine (1.3 s) -> D (a no-op where gears are automatic). Leaves the car stopped. */
   boardAndStart() {
     return this.enter().engine().until(s => s.state.engineOn, 'engine on', 3).shift('D');
   }

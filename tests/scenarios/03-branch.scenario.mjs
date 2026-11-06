@@ -3,7 +3,7 @@
 // 分岐前20相当の補助はアクセルで解除できる。カーブ一律20制限なし。
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {session, ROADS} from '../harness/session.mjs';
+import {session, ROADS, FULL_PLAY} from '../harness/session.mjs';
 
 const route = d => d.state.route;
 
@@ -72,8 +72,16 @@ test('branch: roundabout left loops the roundabout', () => {
   assert.equal(route(d).transitions, 2);
 });
 
-test('branch: fork assist eases 60 down to about 20 km/h; a fresh gas releases it for that fork only', () => {
+test('default play: no fork slowdown - 60 is kept right up to the fork', () => {
   const d = session().boardAndStart().gas().gas().gas().until(s => s.kmh === 60, '60', 6);
+  let slowest = 99;
+  d.cruiseUntil(s => { slowest = Math.min(slowest, s.kmh); return route(s).transitions > 0; }, 'through the fork', 60);
+  assert.equal(slowest, 60);
+  assert.equal(d.state.junctionAssist, false);
+});
+
+test('full play: fork assist eases 60 down to about 20 km/h; a fresh gas releases it for that fork only', () => {
+  const d = session({playMode: FULL_PLAY}).boardAndStart().gas().gas().gas().until(s => s.kmh === 60, '60', 6);
   let slowest = 99;
   d.cruiseUntil(s => { if (route(s).remaining < 25) slowest = Math.min(slowest, s.kmh); return route(s).remaining < 22; }, 'assist zone', 30);
   assert.equal(d.state.speedLevel, 3, 'selected tier is kept while assisted');

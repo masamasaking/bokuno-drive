@@ -193,3 +193,46 @@ html,body{touch-action:manipulation}body{padding:env(safe-area-inset-top,0px) en
 @media(prefers-reduced-motion:reduce){.pedalRoad{stroke-dashoffset:0}.pedal,.stopPalm,.pedal .trail{transition:none}}
 
 #game[data-pedal-motion=slowing] #brake.pressed{box-shadow:0 1px 0 #663d36,inset 0 0 0 3px #ffe2b6}
+
+/* Disabled play-mode controls must have no layout, pointer or focus targets. */
+#gearGate[hidden],#meterGear[hidden],#meterSignals[hidden],#signalChoices[hidden]{display:none!important;pointer-events:none!important}
+
+/* MSK-267/268/275: visible exit, resumable errands and collectible feedback. */
+#exitHandle{top:71%;background:#243e3cd9;border:2px solid #ffe5a4;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff6db;padding:3px;min-width:44px;min-height:44px}
+#exitHandle svg{width:75%;height:56%;pointer-events:none}
+#exitHandle span{font-size:clamp(12px,calc(var(--game-vw,1vw)*1.5),22px);font-weight:800;line-height:1.1;pointer-events:none}
+#game[data-moving=true] #exitHandle{opacity:.65}
+#exitHandle:focus-visible,#storyOffer button:focus-visible,#openStickerBook:focus-visible,#closeStickerBook:focus-visible{outline:4px solid #ffcf57;outline-offset:3px}
+.choiceLabel{display:block;text-align:center;color:#294c43;font-weight:800;font-size:clamp(11px,calc(var(--game-vw,1vw)*1.45),21px);line-height:1.4;white-space:nowrap}
+#storyOffer button{min-width:44px;min-height:44px}
+#openStickerBook{width:12%;max-width:160px}
+#openStickerBook svg{width:75%;margin:auto}
+#openStickerBook[data-unread=true]::after{content:'★';position:absolute;right:-6px;top:-10px;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#ffe084;color:#675121;border:2px solid #fff5d6}
+#stickerTitle{margin:0 12% 6px 0;color:#294c43;font-size:clamp(20px,calc(var(--game-vw,1vw)*3),36px)}
+#stickerHint{margin:0 12% 18px 0;color:#52695d;font-size:clamp(12px,calc(var(--game-vw,1vw)*1.65),22px)}
+#stickerBook{padding:3% 4%}
+#closeStickerBook{width:10%;border-radius:18px;padding:5px}
+#closeStickerBook svg{width:70%;margin:auto}
+.sticker{position:relative;border:3px solid transparent}
+.sticker.earned{border-color:#aac4a0;background:#fffdf1}
+.sticker.newlyEarned{border-color:#e3b442;box-shadow:inset 0 0 0 3px #fff0af}
+.sticker.newlyEarned::after{content:'★';position:absolute;top:3px;right:6px;color:#bd8c24;font-size:22px}
+#storySticker{width:8%;padding:5px;border:2px solid #e3b442;border-radius:16px;box-shadow:0 3px 12px #243e3c44}
+.rewardLabel{display:block;text-align:center;color:#5d4c2b;font-size:clamp(11px,calc(var(--game-vw,1vw)*1.35),19px);font-weight:800;white-space:nowrap}
+#openStickerBook{min-width:88px}
+#game[data-outside=true] #storyOffer[data-fresh=false]{width:28%}
+
+/* MSK-269: +10% rim, lifted inside the 4:3 frame; pedals stay in the right footwell. */
+#wheel{left:24.6%;top:28.6%;width:52.8%}
+#horn{left:43.3%;top:55%;width:15.4%;height:17.6%}
+#game[data-extra-guide=horn] #extraHand{left:50%;top:59%}
+
+/* Review 2: keep navigation visible while only the sticker grid scrolls. */
+#stickerBook{display:flex;flex-direction:column;overflow:hidden;box-sizing:border-box}
+#stickerTitle,#stickerHint{flex-shrink:0}
+#stickerGrid{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;align-content:start;scroll-behavior:auto;padding:2px;touch-action:pan-y}
+#stickerFooter{flex:0 0 48px;display:flex;justify-content:center;align-items:center;padding-top:4px}
+#nextNewSticker{min-height:44px;min-width:44px;border:2px solid #b69948;border-radius:12px;background:#fff0b3;color:#4c4d30;padding:4px 16px;font-size:clamp(12px,calc(var(--game-vw,1vw)*1.6),21px);font-weight:bold;touch-action:manipulation}
+#nextNewSticker[hidden]{display:none}
+#stickerGrid:focus-visible,#nextNewSticker:focus-visible{outline:3px solid #217c88;outline-offset:-3px}
+@media(max-height:500px){#stickerHint{margin-bottom:6px}#stickerBook{padding:2% 4%}#stickerTitle{font-size:20px}#stickerFooter{flex-basis:44px}}

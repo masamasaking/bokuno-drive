@@ -4,13 +4,14 @@
 ## 実行
 ```sh
 npm run test:scenarios   # シナリオだけ（約2秒）
-npm test                 # 既存テスト＋シナリオ全部
+npm test                 # 既存テスト＋シナリオ全部（npm run test:allは特性テストも含む）
 ```
 Node.js 22以降。npm依存なし。CIでは上のどちらか1コマンドを実行し、終了コード0で合格。
 
 ## 構成
 - `tests/harness/session.mjs` … ハーネス本体。index.htmlのrevを読み、ブラウザと同じ `src/*.mjs?rev=...` を読み込む。app.mjsと同じ順（JoyDrive→StoryBook、PauseCoordinator）で組み、1フレーム = `state.tick(dt)` → `story.tick(dt)` → 14秒無操作の案内。dtは既定1/60秒の固定。
-- `tests/scenarios/*.scenario.mjs` … 台本。01始動 / 02ペダル / 03分岐 / 04踏切 / 05洗車 / 06おつかい / 07信号・決定性。
+- 遊びモードは既定でapp.mjsと同じ `DEFAULT_PLAY`（現在SIMPLE_PLAY: 自動D・分岐減速なし）。手動ギアや分岐減速の確認は `session({playMode: FULL_PLAY})` で明示する。案内表示は `visibleGuide()` を通し、手動ギアのないモードではギア入力を無視する（journey-uiと同じ）。
+- `tests/scenarios/*.scenario.mjs` … 台本。01始動 / 02ペダル / 03分岐 / 04踏切 / 05洗車 / 06おつかい / 07信号・決定性。テスト名の `default play:` / `full play:` は対象モード。
 - `tests/scenarios.test.mjs` … 入口。scenarios/内を名前順に全部読み込む（新しい台本はファイルを置くだけで実行される）。
 
 ## 操作は公開入口だけ

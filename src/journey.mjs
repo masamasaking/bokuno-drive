@@ -1,4 +1,4 @@
-import {Drive} from './drive.mjs?rev=public4-20261101';
+import {Drive} from './drive.mjs?rev=reviewed-20261103-r1';
 export const STOP_LINE=60,STOP_AT=54,LOT_AT=108;
 export const CONES=[{z:24,x:-.9},{z:86,x:.9}];
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));

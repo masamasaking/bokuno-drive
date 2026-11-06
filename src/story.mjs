@@ -1,4 +1,4 @@
-import {ROADS} from './routes.mjs?rev=public4-20261101';
+import {ROADS} from './routes.mjs?rev=reviewed-20261103-r1';
 const owns=(object,key)=>Object.prototype.hasOwnProperty.call(object,key);
 export const LANDMARKS=Object.freeze({bread:Object.freeze({road:'roundabout',at:100,picture:'bread',voice:'bread'}),home:Object.freeze({road:'town',at:45,picture:'home',voice:'home'}),busStop:Object.freeze({road:'town',at:100,picture:'passenger',voice:'passenger'}),kiosk:Object.freeze({road:'coast',at:180,picture:'kiosk',voice:'kiosk'}),depot:Object.freeze({road:'town',at:100,picture:'helmet',voice:'helmet'}),worksite:Object.freeze({road:'construction',at:180,picture:'worksite',voice:'worksite'})});
 export const MISSIONS=Object.freeze({bread:{pickup:'bread',dropoff:'home',cargo:'bread',picture:'breadHome',waypoints:['mountain','coast','bridge','town']},passenger:{pickup:'busStop',dropoff:'kiosk',cargo:'passenger',picture:'passengerSea',waypoints:['roundabout','mountain','tunnel','coast']},helmet:{pickup:'depot',dropoff:'worksite',cargo:'helmet',picture:'helmetWork',waypoints:['mountain','ridge','town','roundabout','wash','construction']}});

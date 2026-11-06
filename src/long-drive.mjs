@@ -1,5 +1,5 @@
-import {Journey} from './journey.mjs?rev=public4-20261101';
-export const SPEED_BUILD='public4-20261101';
+import {Journey} from './journey.mjs?rev=reviewed-20261103-r1';
+export const SPEED_BUILD='reviewed-20261103-r1';
 export const ENGINE_START_SECONDS=1.3;
 export const SPEEDS=[0,8,12,60/3.6];
 export const SIGNAL_SPACING=900,SCENERY_SPACING=600;
@@ -21,7 +21,7 @@ export class LongDrive extends Journey {
  startEngine(){if(this.blocked||this.outside||this.engineOn||this.engineStarting)return false;this.engineStarting=true;this.engineStartRemaining=ENGINE_START_SECONDS;this.remind();return true}
  stopEngine(){if(this.blocked||this.outside||this.hasDeparted)return false;this.engineStarting=false;this.engineStartRemaining=0;this.engineOn=false;this.hardStop();this.gear='P';this.notice='';this.remind();return true}
  toggleEngine(){return this.engineOn||this.engineStarting?this.stopEngine():this.startEngine()}
- accelerate(){if(this.blocked)return false;if(!this.engineOn){this.remind();return false;}if(Math.abs(this.look)>.06||this.drag?.activeLook){this.guide='front';return false}if(this.brakeHeld){this.guide='';return false}if(!this.moving&&!this.passedSignal&&this.light==='red'&&this.redWait>0&&this.distance>=this.stopAt-15){this.guide='red';return false}const cone=this.cones.find(c=>c.z>this.distance);const heldByCone=this.speed<=.5&&cone&&cone.z-this.distance<=3.5&&Math.abs(this.lane-cone.x)<1.25;const brakeTier=this.brakeStage==='stop'?0:this.speedLevel;const level=this.moving&&!heldByCone?(this.braking?Math.min(3,Math.max(brakeTier+1,SPEEDS.findIndex(v=>v>=this.speed-1e-6))):Math.min(3,this.speedLevel+1)):1;const ok=super.accelerate();if(ok){this.speedLevel=level;this.clearBrake()}return ok}
+ accelerate(){if(this.blocked)return false;if(!this.engineOn){this.remind();return false;}if(!this.playMode.manualGears&&this.gear==='P'&&!this.outside)this.shift('D');if(Math.abs(this.look)>.06||this.drag?.activeLook){this.guide='front';return false}if(this.brakeHeld){this.guide='';return false}if(!this.moving&&!this.passedSignal&&this.light==='red'&&this.redWait>0&&this.distance>=this.stopAt-15){this.guide='red';return false}const cone=this.cones.find(c=>c.z>this.distance);const heldByCone=this.speed<=.5&&cone&&cone.z-this.distance<=3.5&&Math.abs(this.lane-cone.x)<1.25;const brakeTier=this.brakeStage==='stop'?0:this.speedLevel;const level=this.moving&&!heldByCone?(this.braking?Math.min(3,Math.max(brakeTier+1,SPEEDS.findIndex(v=>v>=this.speed-1e-6))):Math.min(3,this.speedLevel+1)):1;const ok=super.accelerate();if(ok){this.speedLevel=level;this.clearBrake()}return ok}
  clearBrake(){this.braking=false;this.brakeStage=null;this.brakeRate=0}
  brake(){
   if(this.blocked||this.outside)return;
@@ -42,13 +42,13 @@ export class LongDrive extends Journey {
  glance(...args){const changed=super.glance(...args);if(changed){this.speed=0;this.clearBrake();this.speedLevel=1}return changed}
  begin(kind,...args){if(kind==='wheel'&&this.drag?.kind==='look')this.drag=null;return super.begin(kind,...args)}
  shift(gear){if(gear===this.gear)return false;if(gear==='R')return false;if(gear==='D'&&!this.engineOn){this.remind();return false}if(gear==='P'&&!this.blocked&&!this.outside)this.hardStop();return super.shift(gear)}
- exit(){if(this.blocked||this.outside)return false;if(this.moving){this.notice='stopFirst';return false}if(this.gear!=='P'){this.guide='parkGear';return false}this.outside=true;this.engineOn=false;this.engineStarting=false;this.engineStartRemaining=0;this.hasDeparted=false;this.drag=null;this.look=0;this.guide='enter';return true}
- remind(){super.remind();if(this.outside||Math.abs(this.look)>.06)return;if(!this.engineOn){this.guide=this.engineStarting?'engineStarting':'engine';return}if(this.gear==='P')return;if(this.brakeHeld){this.guide='';return}if(!this.moving&&!this.passedSignal&&this.light==='red'&&this.distance>=this.stopAt-15){this.guide='red';return}}
+ exit(){if(this.blocked||this.outside)return false;if(this.moving){this.notice='stopFirst';return false}if(!this.playMode.manualGears)this.gear='P';if(this.gear!=='P'){this.guide='parkGear';return false}this.outside=true;this.engineOn=false;this.engineStarting=false;this.engineStartRemaining=0;this.hasDeparted=false;this.drag=null;this.look=0;this.guide='enter';return true}
+ remind(){super.remind();if(this.outside||Math.abs(this.look)>.06)return;if(!this.engineOn){this.guide=this.engineStarting?'engineStarting':'engine';return}if(this.gear==='P'){if(!this.playMode.manualGears)this.guide='go';else return}if(this.brakeHeld){this.guide='';return}if(!this.moving&&!this.passedSignal&&this.light==='red'&&this.distance>=this.stopAt-15){this.guide='red';return}}
  countAvoid(){if(this.guide.startsWith('avoid')){const z=this.cones.find(c=>c.z>this.distance)?.z;if(z!==undefined&&z!==this.lastAvoidZ){this.lastAvoidZ=z;this.avoidVoiceCount++}}}
  tick(dt){if(this.blocked||this.outside)return;
  // A fresh/latched accelerator can gently move sideways around a near cone.
  // Braking, pausing or looking stops this escape too; no stationary drift.
- dt=Math.max(0,Math.min(dt,.05));if(this.engineStarting){this.engineStartRemaining=Math.max(0,this.engineStartRemaining-dt);if(this.engineStartRemaining<=1e-9){this.engineStartRemaining=0;this.engineStarting=false;this.engineOn=true;this.remind()}return}if(!this.engineOn)return;const previousDistance=this.distance,previousLane=this.lane;const cone=this.cones.find(c=>c.z>this.distance);
+ dt=Math.max(0,Math.min(dt,.05));if(this.engineStarting){this.engineStartRemaining=Math.max(0,this.engineStartRemaining-dt);if(this.engineStartRemaining<=1e-9){this.engineStartRemaining=0;this.engineStarting=false;this.engineOn=true;if(!this.playMode.manualGears)this.gear='D';this.remind()}return}if(!this.engineOn)return;const previousDistance=this.distance,previousLane=this.lane;const cone=this.cones.find(c=>c.z>this.distance);
  if(this.moving&&!this.braking&&cone&&cone.z-this.distance<=3.5&&Math.abs(this.lane-cone.x)<1.25){
  this.inputAge+=dt;this.obstacleWait+=dt;const active=this.drag?.kind==='wheel'||this.inputAge<.6;
  if(this.drag?.kind!=='wheel')this.angle*=Math.exp(-dt*2.3);
