@@ -1,0 +1,186 @@
+{
+  "index.html": {
+    "sha256": "ff91fd8ccc345d175266a78076ace91131f820b98508401e3645b0933db5be43",
+    "bytes": 13954
+  },
+  "src/accessories.mjs": {
+    "sha256": "54981bd3a103491ba88f75fc43e97fcb54a7bc8348846308bc7915f8ce385ed3",
+    "bytes": 7938
+  },
+  "src/adventure-world.mjs": {
+    "sha256": "c530dbd491dd093c60df09d5493f743ef3c9ea25c6f64f2ae904ec9f6683bedb",
+    "bytes": 18326
+  },
+  "src/adventure.mjs": {
+    "sha256": "cc4c8ac2f233daba05bd4f2c04aa786d064493b4f854211af2d6782fe07947c7",
+    "bytes": 6316
+  },
+  "src/app.mjs": {
+    "sha256": "b3197de7acc8b3971bf0c4c234062b3d3c5d1b1a1f1bbba8d956b2bb38a42d97",
+    "bytes": 18688
+  },
+  "src/drive.mjs": {
+    "sha256": "5b786d2cd5cbefabc1b545e4356ecf97e8c604443fa123f7fef40b768bd0bfda",
+    "bytes": 2127
+  },
+  "src/hold-action.mjs": {
+    "sha256": "d0ae81579d5c1f22d931eda35107edcdb8ca6db5ad30460db66a05bc48d5fac0",
+    "bytes": 1322
+  },
+  "src/journey-ui.mjs": {
+    "sha256": "118aee5fbe84ddb7d54f5fc02519420c95d3aec9fed48953bed4d975cd04e6ac",
+    "bytes": 3010
+  },
+  "src/journey.mjs": {
+    "sha256": "ddb31cd416546374da57831742cb62496b86b62e0a2a7d4e28bec521dc64b5b7",
+    "bytes": 8607
+  },
+  "src/joy-drive.mjs": {
+    "sha256": "cda2cacf2bdca9d2b0ba3232d84902fbc5656cba55dd5699502c0bbec3d3b562",
+    "bytes": 3138
+  },
+  "src/joy-world.mjs": {
+    "sha256": "8e2561c6d4f303b2e44625c03d0862276f840c4c9476ca914812284bc0f3a496",
+    "bytes": 3981
+  },
+  "src/long-drive.mjs": {
+    "sha256": "63a224f636069427be94c72460f742efd526207805074ddcd38962179d9539c1",
+    "bytes": 7612
+  },
+  "src/pause-coordinator.mjs": {
+    "sha256": "9cf541dd8c4b3729130bea3484348a29cefb4a066306c8c384b85ae7ae99158c",
+    "bytes": 1396
+  },
+  "src/pedals.mjs": {
+    "sha256": "044d0dec2bbc40f628684f3380440c88a116d15e660fdf23b563663efc50ff8f",
+    "bytes": 737
+  },
+  "src/play-mode.mjs": {
+    "sha256": "58aa868f263582c942e66d3b420624f4ab7105bb79a33afa0c2c03004555c7c3",
+    "bytes": 570
+  },
+  "src/play-drive.mjs": {
+    "sha256": "545d2f9bd5bfac19c582b8692493568c867f0db9ef2789b2c3e67d345e79c52f",
+    "bytes": 7563
+  },
+  "src/play-world.mjs": {
+    "sha256": "2fc37c2a9e6ea4ceeb359464d2ca8c44e263b478a20ee6585c2502334dc440c0",
+    "bytes": 11367
+  },
+  "src/road-view.mjs": {
+    "sha256": "a8d13f5f3e35672f284cec39014427c533c1f7967b2f944ce065cb6ab0421d3f",
+    "bytes": 2179
+  },
+  "src/routes.mjs": {
+    "sha256": "35596965924ff738dfcde966a91fe547b2fc1a98436eee59180a5c4060fb1e5a",
+    "bytes": 6098
+  },
+  "src/signals.mjs": {
+    "sha256": "f95d607e6613cb6e7bb35f8fb2cadfb7ddfcaccb9e0c1c6935835272c395a9e3",
+    "bytes": 787
+  },
+  "src/story-icons.mjs": {
+    "sha256": "0844dee059465ebf6482660ec3e7e7f8e46d1795317f46a2e3b418c4a122021b",
+    "bytes": 7499
+  },
+  "src/story-ui.mjs": {
+    "sha256": "cfa34f5f07e7f7198ee48127b15d5c439eefeaceb934f5d4b2601be92c598222",
+    "bytes": 5482
+  },
+  "src/story-world.mjs": {
+    "sha256": "71f314fda9bcb5282bde2214ea4173f60e3332d9aa33a6923324450f4438fbf9",
+    "bytes": 3391
+  },
+  "src/story.mjs": {
+    "sha256": "a2f24f8157ec3e2af55942e3c88587ce2254a0d18d81ecb99af459aa31c69902",
+    "bytes": 10198
+  },
+  "src/style.css": {
+    "sha256": "b36caf907f1f09ec6853ee5243fab324e7ca54096c61d81723cd5f3922e913c9",
+    "bytes": 34447
+  },
+  "src/steering-input.mjs": {
+    "sha256": "e0b62a0b79f974a8e202666d72dcb6b3955f86f11e2f408027c56a1a1a550822",
+    "bytes": 1215
+  },
+  "src/world.mjs": {
+    "sha256": "234fea8b5c66557b7f8f8a4e634e311e761bcfa9b90a051b0a465e8e52cced65",
+    "bytes": 7316
+  },
+  "assets/cockpit.png": {
+    "sha256": "1dd8f5083457c3efa00c75855aab106599bbf0ca1ef99453e1a747214f44add4",
+    "bytes": 1939500
+  },
+  "assets/exterior-driver-public.png": {
+    "sha256": "c4e3dede9328ec255e9be40f1b9e1cee10cc28b177b719f280f97c8ce28f08d2",
+    "bytes": 2661593
+  },
+  "assets/exterior-parked-public.png": {
+    "sha256": "c4e3dede9328ec255e9be40f1b9e1cee10cc28b177b719f280f97c8ce28f08d2",
+    "bytes": 2661593
+  },
+  "assets/exterior.png": {
+    "sha256": "5ef88f1e6bc0fa863feb885f5902b13f04a5c93fa9b92280bb7154f7f2fd1a19",
+    "bytes": 2521216
+  },
+  "assets/fields-long-drive.png": {
+    "sha256": "acc938a5a8b4f7594f89d2b91b3ea74278d49416c96d89bea7c39b861a9dcb20",
+    "bytes": 3188454
+  },
+  "assets/landscape.png": {
+    "sha256": "7fe9a091c05340e3e265bd44f10e909b0f42922c747542a4b93a227b3b049693",
+    "bytes": 2639188
+  },
+  "assets/rearSurface.png": {
+    "sha256": "35df8c9c7bfec9d8dd3ffed8520ac288ded458ae5455e87bc9c1b36fa53a089a",
+    "bytes": 4100324
+  },
+  "assets/tree.png": {
+    "sha256": "e37d19b0b23708c1f790a2aaafb39ff520ccfe505ebb0f1e8f826457ce559813",
+    "bytes": 2465937
+  },
+  "assets/wheel-fictional-v1.png": {
+    "sha256": "bc009804d03e07ee76798185618a020adc6570e40ce74166a5275bee95616606",
+    "bytes": 1982229
+  },
+  "src/viewport.mjs": {
+    "sha256": "0afa6b59e4d9558c41ac4107fb277166eafae5641c88904e843421adddbd8d0b",
+    "bytes": 469
+  },
+  "src/pedal-visual.mjs": {
+    "sha256": "1b58d8415877dac4561c47e2918ffbb350eeb536722a5afb14b7d415cc7c2c33",
+    "bytes": 646
+  },
+  "manifest.webmanifest": {
+    "sha256": "11f9f784a048398ff0b9476789994792de28fc041c876c1aa9764f9a148bee05",
+    "bytes": 490
+  },
+  "assets/app-icon-180.png": {
+    "sha256": "d950ba97077322c5dd8a344128b487f8a460f3b92f48f2329b4472d939a9fd2c",
+    "bytes": 1060
+  },
+  "assets/app-icon-192.png": {
+    "sha256": "a94d8163290806ad08ef7401c49b0285a24e672e345056f9b222880415dfdbda",
+    "bytes": 1139
+  },
+  "assets/app-icon-512.png": {
+    "sha256": "a08293af9fefd35e8b817e00cb6becdc2d619219f5a717866170ecceb8d2f1cc",
+    "bytes": 3355
+  },
+  "assets/rear-cabin-public3.png": {
+    "sha256": "e806c76fd535a4d7ada2497481ab7f9032cf5fb995cf4fbfe8fc22afe3a8adf2",
+    "bytes": 2769785
+  },
+  "src/story-guidance.mjs": {
+    "sha256": "53b5ac006e83e949c92af3e5780cd0b7d595c9deeabae5838c1df889dcaec0c4",
+    "bytes": 2397
+  },
+  "src/story-guidance.css": {
+    "sha256": "b2465851b40874a956fb52d3381d9b72b10a25e8d7ba10507b442b20cda54bc0",
+    "bytes": 1728
+  },
+  "src/sticker-album.mjs": {
+    "sha256": "3ef9d9483d194b5ce204d97e834915ba530b10ad483ca4b194af389eceb14b07",
+    "bytes": 1915
+  }
+}
