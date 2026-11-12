@@ -12,6 +12,7 @@ npm start
 現在の挙動を固定する特性テストは `npm run test:characterization`（既存とまとめて `npm run test:all`）。詳細は[tests/characterization/README.md](tests/characterization/README.md)。
 
 http://127.0.0.1:8100/ を開きます。端末内localStorageにシール・依頼状態を保存。ログイン・分析・サーバー保存はありません。
+`npm run test:scenarios`は起動〜加減速・分岐・踏切・洗車・おつかいをブラウザなしで台本どおり操作する回帰ハーネスだけを実行します（`npm test`にも含まれます）。詳細は[ハーネス](docs/HARNESS.md)。
 
 ## 管理方針
 このリポジトリで変更→検証→差分確認→commit。公開は別工程で、本人の明示承認がある場合だけ実施。自動デプロイやCIはありません。初期タグpublic4は公開済み実装と一致します。
